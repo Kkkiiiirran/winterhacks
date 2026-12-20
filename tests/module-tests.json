@@ -1,0 +1,4136 @@
+{
+  "project": "Donazon",
+  "description": "Module-wise tests: automated unit and API tests, checks against the deployed API, and checks in the hosted browser.",
+  "generatedAt": "2026-12-20T17:50:23.625470+00:00",
+  "environment": {
+    "api": "https://cqlc4odbeb.execute-api.us-east-1.amazonaws.com",
+    "site": "https://main.d2djn7fofpnemq.amplifyapp.com",
+    "unitTestCommand": "npm test",
+    "deployedCheckCommand": "node tests/run-integration.mjs"
+  },
+  "summary": {
+    "total": 351,
+    "passed": 349,
+    "failed": 2,
+    "automated": {
+      "total": 100,
+      "passed": 100,
+      "failed": 0
+    },
+    "deployedApi": {
+      "total": 52,
+      "passed": 50,
+      "failed": 2
+    },
+    "hostedBrowser": {
+      "total": 194,
+      "passed": 194,
+      "failed": 0
+    },
+    "build": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "deployedCognito": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "hostedWebApp": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "modules": [
+    {
+      "module": "Shared board",
+      "phase": 1,
+      "sourceFiles": [
+        "packages/core/src/index.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "hosted browser",
+          "id": "UI-08",
+          "name": "Coordinator desk shows stock entry, pickup, returns, and unit prices",
+          "expected": "Add stock form, reserved claims, returns, and default unit prices are visible",
+          "actual": "The desk showed the collection point and item fields with Add stock, reserved claims, returns, and unit prices: blanket ₹400, jacket ₹700, medicines ₹50, rice ₹60, soap bars ₹30.",
+          "status": "passed",
+          "component": "Coordinator desk"
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-01",
+          "name": "Health endpoint reports the deployed phase",
+          "expected": "HTTP 200 with service blanket-run and phase 6",
+          "actual": {
+            "ok": true,
+            "service": "blanket-run",
+            "phase": 6
+          },
+          "status": "passed",
+          "durationMs": 1278,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-02",
+          "name": "Seed board lists collection points and shelter needs",
+          "expected": "Lajpat Nagar 20 blankets, 6 jackets, 15 kg rice, 10 soap bars; Karol Bagh 8 blankets, 10 jackets, 5 kg rice, 12 soap bars; 4 seed needs",
+          "actual": {
+            "points": 2,
+            "needs": [
+              "need-shelter-a-blanket: 12 red",
+              "need-shelter-a-rice: 10 amber",
+              "need-shelter-b-jacket: 8 amber",
+              "need-shelter-b-soap bars: 6 amber"
+            ]
+          },
+          "status": "passed",
+          "durationMs": 2730,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-03",
+          "name": "Coordinator adds donated stock",
+          "expected": "Adding 3 blankets at Karol Bagh changes available blankets from 8 to 11 and writes activity",
+          "actual": {
+            "karolBaghBlanketsAvailable": 11
+          },
+          "status": "passed",
+          "durationMs": 2173,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-04",
+          "name": "Invalid stock quantity is rejected",
+          "expected": "Quantity 0 and quantity 1.5 return HTTP 400 and stock stays unchanged",
+          "actual": {
+            "statuses": [
+              400,
+              400,
+              400
+            ]
+          },
+          "status": "passed",
+          "durationMs": 2441,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-05",
+          "name": "Shelter posts a need and duplicate needs are rejected",
+          "expected": "Shelter B medicines need for 5 is created with HTTP 201; repeating it as MEDICINES returns HTTP 409",
+          "actual": {
+            "created": 201,
+            "duplicate": 409,
+            "duplicateError": "Shelter B already has an open MEDICINES need."
+          },
+          "status": "passed",
+          "durationMs": 897,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-06",
+          "name": "Shelter updates quantity and urgent flag",
+          "expected": "Shelter B medicines need changes to required 4 and urgent true, and becomes red",
+          "actual": {
+            "required": 4,
+            "urgent": true,
+            "color": "red"
+          },
+          "status": "passed",
+          "durationMs": 2176,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-07",
+          "name": "Unknown routes return 404",
+          "expected": "GET /unknown returns HTTP 404",
+          "actual": {
+            "status": 404,
+            "error": "Route not found."
+          },
+          "status": "passed",
+          "durationMs": 383,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P1-08",
+          "name": "CORS preflight allows browser requests",
+          "expected": "OPTIONS returns 204 and allows GET, POST, PATCH, PUT",
+          "actual": {
+            "status": 204,
+            "methods": "GET,OPTIONS,PATCH,POST,PUT",
+            "origin": "*"
+          },
+          "status": "passed",
+          "durationMs": 286,
+          "history": [
+            {
+              "run": 1,
+              "status": "failed",
+              "actual": "methods "
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-01",
+          "name": "Hosted board shows seed stock, needs, colors, suggestions, and activity",
+          "expected": "Collection points show seed quantities; Shelter A blanket need is red and urgent; five suggested runs show road distances",
+          "actual": "Karol Bagh showed 8 blankets, 10 jackets, 5 kg of rice, and 12 soap bars. Lajpat Nagar showed 20 blankets, 6 jackets, 15 kg of rice, and 10 soap bars. Shelter A blanket need showed Red and Urgent first. Five suggestions showed road distances of 4.3, 4.3, 5.4, 11.1, and 5.4 km.",
+          "status": "passed"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "computes outstanding without going negative",
+          "status": "passed",
+          "durationMs": 2.17,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "adds stock only for positive whole numbers",
+          "status": "passed",
+          "durationMs": 1.16,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "rejects invalid quantities and accepts any item name",
+          "status": "passed",
+          "durationMs": 1.9,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "keeps blanket and jacket needs distinct",
+          "status": "passed",
+          "durationMs": 0.44,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "sorts urgent needs first",
+          "status": "passed",
+          "durationMs": 1.09,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 1 core math",
+          "name": "attaches outstanding to a need",
+          "status": "passed",
+          "durationMs": 0.32,
+          "component": "Shared board: quantities, stock, and need ordering"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-09",
+          "name": "Shelter desk shows need entry, quantity updates, urgent controls, and drop codes",
+          "expected": "Post need form, quantity and urgent controls, drop-code section, and incoming claims are visible",
+          "actual": "The desk showed Post need, Update quantity, Clear urgent, Mark urgent, Share alert, Copy link, Open page, Drop codes, and Incoming claims.",
+          "status": "passed",
+          "component": "Shelter desk"
+        }
+      ],
+      "total": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "module": "Nearby matching",
+      "phase": 2,
+      "sourceFiles": [
+        "packages/core/src/matching.test.ts",
+        "apps/api/src/distances.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "computes Haversine distance between seed locations",
+          "status": "passed",
+          "durationMs": 3
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "suggests the seed runs from road distances",
+          "status": "passed",
+          "durationMs": 21.36
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "uses straight-line distance when no road distance is supplied",
+          "status": "passed",
+          "durationMs": 1.83
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "does not use jacket stock for a blanket need",
+          "status": "passed",
+          "durationMs": 1
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "does not use blanket stock for a jacket need",
+          "status": "passed",
+          "durationMs": 0.46
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "gives scarce stock to an urgent need before a closer routine need",
+          "status": "passed",
+          "durationMs": 1.68
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "chooses the lower quantity-weighted distance instead of each need's nearest point",
+          "status": "passed",
+          "durationMs": 0.83
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "splits a need across points and does not promise the same stock twice",
+          "status": "passed",
+          "durationMs": 0.86
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "returns the same allocation when inputs are reordered",
+          "status": "passed",
+          "durationMs": 1.03
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 2 matching",
+          "name": "does not change the input stock while suggesting",
+          "status": "passed",
+          "durationMs": 0.68
+        },
+        {
+          "type": "deployed API",
+          "id": "P2-01",
+          "name": "Seed suggestions use road distances",
+          "expected": "Shelter A gets 12 blankets from Lajpat Nagar about 4.3 km by road; every suggestion is labelled road",
+          "actual": [
+            "need-shelter-a-blanket <- Lajpat Nagar: 12 blanket, 4.3 km road",
+            "need-shelter-a-rice <- Lajpat Nagar: 10 rice, 4.3 km road",
+            "need-shelter-b-jacket <- Lajpat Nagar: 6 jacket, 5.4 km road",
+            "need-shelter-b-jacket <- Karol Bagh: 2 jacket, 11.1 km road",
+            "need-shelter-b-soap bars <- Lajpat Nagar: 6 soap bars, 5.4 km road"
+          ],
+          "status": "passed",
+          "durationMs": 718,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P2-02",
+          "name": "Suggestions only use the same item as the need",
+          "expected": "No suggestion has an item type different from its shelter need",
+          "actual": {
+            "suggestions": 5,
+            "mismatches": 0,
+            "jacketSuggestions": [
+              "Lajpat Nagar 6",
+              "Karol Bagh 2"
+            ]
+          },
+          "status": "passed",
+          "durationMs": 1038,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P2-03",
+          "name": "Urgent red needs are suggested first",
+          "expected": "The first suggestion belongs to the urgent Shelter A blanket need",
+          "actual": {
+            "first": "need-shelter-a-blanket"
+          },
+          "status": "passed",
+          "durationMs": 518,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P2-04",
+          "name": "Reading suggestions does not change stock",
+          "expected": "Two suggestion reads return the same allocation and leave inventory and activity unchanged",
+          "actual": {
+            "suggestions": 5,
+            "stockUnchanged": true
+          },
+          "status": "passed",
+          "durationMs": 2502,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P2-05",
+          "name": "Uncovered quantity is reported when stock is insufficient",
+          "expected": "Raising Shelter A blanket need to 40 allocates the 20 + 8 available blankets and leaves 12 uncovered",
+          "actual": {
+            "allocated": 28,
+            "uncovered": {
+              "needId": "need-shelter-a-blanket",
+              "shelterId": "shelter-a",
+              "shelterName": "Shelter A",
+              "itemType": "blanket",
+              "itemName": "blanket",
+              "unmetQty": 12,
+              "urgent": true,
+              "color": "red",
+              "reason": "Shelter A still has 12 blankets uncovered because matching blanket stock is not available."
+            }
+          },
+          "status": "passed",
+          "durationMs": 1324,
+          "history": [
+            {
+              "run": 1,
+              "status": "failed",
+              "actual": "allocated 28"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "API unit",
+          "suite": "road distances",
+          "name": "uses OSRM road distances and stores them in the cache",
+          "status": "passed",
+          "durationMs": 42.77,
+          "component": "Road distances and distance cache"
+        },
+        {
+          "type": "API unit",
+          "suite": "road distances",
+          "name": "reuses cached road distances without calling OSRM",
+          "status": "passed",
+          "durationMs": 1.34,
+          "component": "Road distances and distance cache"
+        },
+        {
+          "type": "API unit",
+          "suite": "road distances",
+          "name": "falls back to straight-line distance when OSRM fails",
+          "status": "passed",
+          "durationMs": 2.29,
+          "component": "Road distances and distance cache"
+        },
+        {
+          "type": "API unit",
+          "suite": "road distances",
+          "name": "falls back when the road request times out",
+          "status": "passed",
+          "durationMs": 6.78,
+          "component": "Road distances and distance cache"
+        },
+        {
+          "type": "API unit",
+          "suite": "road distances",
+          "name": "ignores a cached distance when coordinates changed",
+          "status": "passed",
+          "durationMs": 1.87,
+          "component": "Road distances and distance cache"
+        }
+      ],
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "module": "Atomic claims",
+      "phase": 3,
+      "sourceFiles": [
+        "apps/api/src/claims.test.ts",
+        "packages/core/src/claims.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "deployed API",
+          "id": "P3-01",
+          "name": "Claiming reserves stock atomically",
+          "expected": "Claiming 12 blankets for Shelter A leaves Lajpat Nagar with 8 available and 12 reserved",
+          "actual": {
+            "claimCheckpoint": "Reserved for pickup",
+            "available": 8,
+            "reserved": 12,
+            "pickupWindowHours": 2
+          },
+          "status": "passed",
+          "durationMs": 2698,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-02",
+          "name": "Repeated idempotency key returns the original claim",
+          "expected": "Same request returns HTTP 200, replayed true, and the same claim ID",
+          "actual": {
+            "status": 200,
+            "replayed": true,
+            "claims": 1
+          },
+          "status": "passed",
+          "durationMs": 840,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-03",
+          "name": "Stale suggestion is rejected",
+          "expected": "Claiming the already claimed blanket suggestion again returns HTTP 409",
+          "actual": {
+            "status": 409,
+            "error": "This run is no longer available. Refresh to see the latest suggestions."
+          },
+          "status": "passed",
+          "durationMs": 399,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-04",
+          "name": "Concurrent claims reserve stock once",
+          "expected": "Two simultaneous claims for 6 jackets from Lajpat Nagar return one 201 and one 409",
+          "actual": {
+            "statuses": [
+              201,
+              409
+            ],
+            "lajpatNagarJackets": {
+              "itemName": "jacket",
+              "available": 0,
+              "reserved": 6,
+              "inTransit": 0
+            }
+          },
+          "status": "passed",
+          "durationMs": 2546,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-05",
+          "name": "Claim item must match the shelter need",
+          "expected": "A jacket claim against the rice need returns HTTP 409",
+          "actual": {
+            "status": 409,
+            "error": "The claim item type must match the shelter need."
+          },
+          "status": "passed",
+          "durationMs": 1115,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-06",
+          "name": "Claims can be listed by volunteer",
+          "expected": "Volunteer 1 has one claim and Volunteer 9 has none",
+          "actual": {
+            "volunteer1": 1,
+            "volunteer9": 0
+          },
+          "status": "passed",
+          "durationMs": 1059,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P3-07",
+          "name": "Invalid claim request is rejected",
+          "expected": "A claim without a volunteer name returns HTTP 400",
+          "actual": {
+            "status": 400,
+            "error": "Volunteer name is required and must be 60 characters or fewer."
+          },
+          "status": "passed",
+          "durationMs": 893,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "reserves 12 blankets from Lajpat Nagar for Shelter A in one transaction",
+          "status": "passed",
+          "durationMs": 30.42,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "returns the original claim when the same idempotency key is repeated",
+          "status": "passed",
+          "durationMs": 2.12,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "rejects reuse of an idempotency key for different claim details",
+          "status": "passed",
+          "durationMs": 1.97,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "allows only one of two concurrent claims for the same suggestion",
+          "status": "passed",
+          "durationMs": 3.42,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "returns a conflict when DynamoDB cancels concurrent transactions",
+          "status": "passed",
+          "durationMs": 1.39,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "rejects a stale suggestion and leaves counts unchanged",
+          "status": "passed",
+          "durationMs": 2.22,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "rejects a jacket claim against a blanket need",
+          "status": "passed",
+          "durationMs": 0.79,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "lists claims for one volunteer and reading suggestions leaves reservations unchanged",
+          "status": "passed",
+          "durationMs": 1.45,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "atomic claims",
+          "name": "releases unneeded reserved stock when a need is lowered below its reserved quantity",
+          "status": "passed",
+          "durationMs": 5.06,
+          "component": "Atomic claims API"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "accepts a valid claim request and trims the volunteer name",
+          "status": "passed",
+          "durationMs": 2.94,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "rejects a missing volunteer name, idempotency key, or invalid quantity",
+          "status": "passed",
+          "durationMs": 1.42,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "sets the pickup deadline 2 hours after the claim",
+          "status": "passed",
+          "durationMs": 2.18,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "matches a claim to the current suggestion",
+          "status": "passed",
+          "durationMs": 1.2,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "rejects a claim whose suggestion is no longer current",
+          "status": "passed",
+          "durationMs": 1.33,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "rejects a claim whose item type does not match the shelter need",
+          "status": "passed",
+          "durationMs": 0.45,
+          "component": "Claim validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "phase 3 claims",
+          "name": "rejects a required quantity below received plus reserved",
+          "status": "passed",
+          "durationMs": 0.63,
+          "component": "Claim validation"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-10",
+          "name": "Volunteer view shows suggested runs with claim buttons and My Run",
+          "expected": "Volunteer name field, five Claim this run buttons, and My Run are visible",
+          "actual": "The view showed volunteer name “Volunteer 1”, five “Claim this run” buttons, and “You have no claimed runs yet.”",
+          "status": "passed",
+          "component": "Volunteer view"
+        }
+      ],
+      "total": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "module": "General items, checkpoints, and drop-code proof",
+      "phase": 4,
+      "sourceFiles": [
+        "apps/api/src/claims.test.ts",
+        "packages/core/src/checkpoints.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "deployed API",
+          "id": "P4-01",
+          "name": "Pickup moves reserved stock to in transit and hides the drop code",
+          "expected": "Pickup sets PickedUp, in transit 12, and the code is absent from board and claims",
+          "actual": {
+            "checkpoint": "Picked up",
+            "inTransit": 12,
+            "dropCodeHidden": true
+          },
+          "status": "passed",
+          "durationMs": 2529,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-02",
+          "name": "Checkpoints must happen in order",
+          "expected": "Repeating pickup and delivering before arrival return HTTP 409",
+          "actual": {
+            "repeatedPickup": 409,
+            "earlyDelivery": 409,
+            "errors": [
+              "Cannot confirm pickup while this run is picked up.",
+              "Cannot confirm delivery while this run is picked up."
+            ]
+          },
+          "status": "passed",
+          "durationMs": 1084,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-03",
+          "name": "Trip and arrival advance the checkpoint",
+          "expected": "Start trip gives In transit and mark arrived gives Arrived at shelter",
+          "actual": {
+            "transit": "In transit",
+            "arrived": "Arrived at shelter"
+          },
+          "status": "passed",
+          "durationMs": 1156,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-04",
+          "name": "Wrong and malformed drop codes are rejected",
+          "expected": "A 5-digit code returns 400, and a wrong 6-digit code returns 400 without receiving items",
+          "actual": {
+            "shortCode": 400,
+            "wrongCode": 400,
+            "errors": [
+              "Drop code must be exactly 6 digits.",
+              "That drop code is not correct."
+            ]
+          },
+          "status": "passed",
+          "durationMs": 2119,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-05",
+          "name": "Correct drop code completes delivery",
+          "expected": "Shelter A receives 12 blankets and the claim becomes Received by shelter",
+          "actual": {
+            "checkpoint": "Received by shelter",
+            "received": 12,
+            "color": "green",
+            "repeatedDelivery": 409
+          },
+          "status": "passed",
+          "durationMs": 1741,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-06",
+          "name": "Unknown claim returns 404",
+          "expected": "Pickup on an unknown claim returns HTTP 404",
+          "actual": {
+            "status": 404,
+            "error": "Claim not found."
+          },
+          "status": "passed",
+          "durationMs": 361,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "Checkpoints and drop-code proof"
+        },
+        {
+          "type": "deployed API",
+          "id": "P4-07",
+          "name": "New item types are stocked, needed, and matched",
+          "expected": "Adding 7 medicines at Karol Bagh suggests 4 medicines to Shelter B's medicines need",
+          "actual": {
+            "point": "Karol Bagh",
+            "qty": 4,
+            "itemName": "Medicines"
+          },
+          "status": "passed",
+          "durationMs": 1898,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ],
+          "component": "General donated items"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "reports phase 4 and shows seed inventory for every item",
+          "status": "passed",
+          "durationMs": 5.94,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "keeps legacy blanket and jacket quantities visible",
+          "status": "passed",
+          "durationMs": 4.33,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "matches a new item such as medicines only to a need for that item",
+          "status": "passed",
+          "durationMs": 3.45,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "moves blanket pickup from reserved to in transit and creates a hidden drop code",
+          "status": "passed",
+          "durationMs": 10.45,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "rejects checkpoints out of order and completes delivery for rice with the shelter code",
+          "status": "passed",
+          "durationMs": 13.42,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "locks the drop code after five wrong attempts and accepts a new code from the shelter",
+          "status": "passed",
+          "durationMs": 18.72,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "splits an in-transit rice claim and returns the leftover after delivery",
+          "status": "passed",
+          "durationMs": 8.19,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "rejects a need below received and returns a picked-up claim when nothing remains to deliver",
+          "status": "passed",
+          "durationMs": 8.36,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "cancels reserved claims and expires claims past the pickup deadline",
+          "status": "passed",
+          "durationMs": 10.87,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "colors needs and records a need that turned red through age",
+          "status": "passed",
+          "durationMs": 10.16,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 4 general items and checkpoints",
+          "name": "returns 404 for an unknown claim",
+          "status": "passed",
+          "durationMs": 2.71,
+          "component": "General items, checkpoint chain, drop codes, and need changes API"
+        },
+        {
+          "type": "core unit",
+          "suite": "general item names",
+          "name": "trims names, collapses spaces, and ignores letter case",
+          "status": "passed",
+          "durationMs": 2.7,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "general item names",
+          "name": "requires a name of 1 to 60 characters",
+          "status": "passed",
+          "durationMs": 2.88,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "general item names",
+          "name": "shows rice in kilograms and keeps item ids stable",
+          "status": "passed",
+          "durationMs": 0.8,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "general item names",
+          "name": "reads legacy blanket and jacket stock as inventory",
+          "status": "passed",
+          "durationMs": 1.28,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "general item names",
+          "name": "matches only the same donated item",
+          "status": "passed",
+          "durationMs": 17.45,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "checkpoint chain",
+          "name": "allows pickup, trip, arrival, and delivery in order",
+          "status": "passed",
+          "durationMs": 0.46,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "checkpoint chain",
+          "name": "rejects skipped and repeated transitions and names the current checkpoint",
+          "status": "passed",
+          "durationMs": 1.35,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "checkpoint chain",
+          "name": "accepts only a 6-digit drop code",
+          "status": "passed",
+          "durationMs": 1.59,
+          "component": "General items, checkpoints, and drop codes"
+        },
+        {
+          "type": "core unit",
+          "suite": "checkpoint chain",
+          "name": "matches equal code hashes and locks after 5 wrong attempts",
+          "status": "passed",
+          "durationMs": 0.75,
+          "component": "General items, checkpoints, and drop codes"
+        }
+      ],
+      "total": 27,
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "module": "Cancellation, expiry, returns, and aging",
+      "phase": 5,
+      "sourceFiles": [
+        "packages/core/src/reconcile.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "deployed API",
+          "id": "P5-01",
+          "name": "Cancelling a reserved claim releases stock",
+          "expected": "Cancelling the medicines claim returns 4 medicines to Karol Bagh and marks the claim Cancelled",
+          "actual": {
+            "checkpoint": "Cancelled",
+            "medicinesAvailable": 7
+          },
+          "status": "passed",
+          "durationMs": 3785,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P5-02",
+          "name": "Lowering a reserved need releases unneeded stock",
+          "expected": "Shelter B jacket need lowered to 5 reduces the reserved claim to deliver 5 and returns 1 jacket to stock",
+          "actual": {
+            "qtyDeliver": 5,
+            "availableBefore": 0,
+            "availableAfter": 1
+          },
+          "status": "passed",
+          "durationMs": 2541,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P5-03",
+          "name": "Drop code locks after five wrong attempts and can be reissued",
+          "expected": "Five wrong codes lock the soap claim; the shelter issues version 2 and delivery succeeds with the new code",
+          "actual": {
+            "wrongAttemptStatuses": [
+              400,
+              400,
+              400,
+              400,
+              409
+            ],
+            "lockedCorrectCode": 409,
+            "newCodeVersion": 2,
+            "oldCodeAfterReissue": 400,
+            "finalCheckpoint": "Received by shelter"
+          },
+          "status": "passed",
+          "durationMs": 7724,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P5-04",
+          "name": "Reserved claim past its pickup deadline expires",
+          "expected": "Moving pickupBy into the past and running the scheduled event expires the claim and releases its stock",
+          "actual": {
+            "manualMaintenance": {
+              "ok": true,
+              "expired": 1,
+              "aged": 0
+            },
+            "expiredBy": "manual scheduled-event invocation",
+            "checkpoint": "Pickup window expired",
+            "pickupAfterExpiry": 409
+          },
+          "status": "passed",
+          "durationMs": 34986,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "failed",
+              "actual": "maintenance {\"ok\":true,\"expired\":0,\"aged\":0}"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P5-05",
+          "name": "Long-uncovered need turns red and creates one red alert",
+          "expected": "Shelter B jacket need uncovered for 7 hours becomes red, is listed first, and gets one red alert",
+          "actual": {
+            "firstRun": {
+              "ok": true,
+              "expired": 0,
+              "aged": 1
+            },
+            "secondRun": {
+              "ok": true,
+              "expired": 0,
+              "aged": 0
+            },
+            "agingActivityRows": 1,
+            "redAlertRecords": 1,
+            "color": "red",
+            "firstNeed": "need-shelter-b-jacket",
+            "alertReason": "red"
+          },
+          "status": "passed",
+          "durationMs": 25601,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "failed",
+              "actual": "aged 0, 0"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "releases part of an unpicked claim and keeps it reserved",
+          "status": "passed",
+          "durationMs": 4.01,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "cancels an unpicked claim when none of it is needed",
+          "status": "passed",
+          "durationMs": 0.48,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "splits a claim in transit into delivery and return quantities",
+          "status": "passed",
+          "durationMs": 0.63,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "moves a picked-up claim to return pending when nothing remains to deliver",
+          "status": "passed",
+          "durationMs": 0.2,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "keeps the oldest claim's quantity and reduces the newer claim first",
+          "status": "passed",
+          "durationMs": 14.75,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "does not restore quantities when the need increases later",
+          "status": "passed",
+          "durationMs": 0.33,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "rejects a required quantity below what was received and allows zero",
+          "status": "passed",
+          "durationMs": 1.42,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "mid-route reconciliation",
+          "name": "ignores received claims",
+          "status": "passed",
+          "durationMs": 0.27,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "cancellation, expiry, and returns",
+          "name": "allows cancellation only while reserved",
+          "status": "passed",
+          "durationMs": 0.7,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "cancellation, expiry, and returns",
+          "name": "expires reserved claims at the pickup deadline",
+          "status": "passed",
+          "durationMs": 0.29,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "cancellation, expiry, and returns",
+          "name": "rejects return confirmation when nothing is waiting or it was already confirmed",
+          "status": "passed",
+          "durationMs": 0.74,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "cancellation, expiry, and returns",
+          "name": "chooses checkpoints after delivery and return",
+          "status": "passed",
+          "durationMs": 0.3,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "need colors",
+          "name": "marks urgent outstanding needs red, recent routine needs amber, and covered needs green",
+          "status": "passed",
+          "durationMs": 0.22,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "need colors",
+          "name": "uses a 3 hour cover window for urgent needs",
+          "status": "passed",
+          "durationMs": 0.12,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        },
+        {
+          "type": "core unit",
+          "suite": "red-first matching",
+          "name": "serves an aged red need before a newer amber need when stock is limited",
+          "status": "passed",
+          "durationMs": 2.97,
+          "component": "Need changes, cancellation, expiry, returns, and need colors"
+        }
+      ],
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "module": "Groq copy",
+      "phase": 6,
+      "sourceFiles": [
+        "packages/core/src/copy.test.ts",
+        "apps/api/src/groq.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "writes an alert template from the need facts",
+          "status": "passed",
+          "durationMs": 3.23,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "mentions how long an aged red need has been uncovered",
+          "status": "passed",
+          "durationMs": 0.52,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "writes a run brief with the deliver and return instruction",
+          "status": "passed",
+          "durationMs": 0.61,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "writes a suggestion brief with quantity and distance",
+          "status": "passed",
+          "durationMs": 1.63,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "accepts generated text whose numbers come from the facts",
+          "status": "passed",
+          "durationMs": 0.86,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "rejects generated text containing numbers absent from the facts",
+          "status": "passed",
+          "durationMs": 0.28,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "core unit",
+          "suite": "copy templates and validation",
+          "name": "rejects empty or overly long generated text",
+          "status": "passed",
+          "durationMs": 0.24,
+          "component": "Alert and run-brief templates and validation"
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-G1",
+          "name": "Alert text is written by Groq",
+          "expected": "Every alert reports source groq",
+          "actual": "sources template,template,template,template",
+          "status": "failed",
+          "durationMs": 504,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "failed",
+              "actual": "sources template,template,template,template"
+            },
+            {
+              "run": 4,
+              "status": "failed",
+              "actual": "sources template,template,template,template"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "expected": "Suggestion brief returns source groq and mentions the quantity",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock.",
+          "status": "failed",
+          "durationMs": 1137,
+          "history": [
+            {
+              "run": 1,
+              "status": "failed",
+              "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "failed",
+              "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+            },
+            {
+              "run": 4,
+              "status": "failed",
+              "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-G3",
+          "name": "Unknown brief targets return 404",
+          "expected": "Unknown suggestion and claim briefs return HTTP 404",
+          "actual": {
+            "suggestion": 404,
+            "claim": 404
+          },
+          "status": "passed",
+          "durationMs": 919,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-G4",
+          "name": "Reading generated text leaves stock and claims unchanged",
+          "expected": "Alerts, public pages, appeals, and briefs do not change inventory or claims",
+          "actual": {
+            "stockUnchanged": true,
+            "claims": 0
+          },
+          "status": "passed",
+          "durationMs": 2986,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-11",
+          "name": "Run briefs show their text source",
+          "expected": "Each run brief is labelled Groq or template",
+          "actual": "During the browser check, after the Groq daily request limit was reached, all five suggestion briefs were labelled “Run brief · template” and showed template text.",
+          "status": "passed",
+          "note": "The label correctly reported the fallback. Groq-written text was unavailable at that time because of the daily limit."
+        },
+        {
+          "type": "API unit",
+          "suite": "Groq copy",
+          "name": "uses the template when no key is configured",
+          "status": "passed",
+          "durationMs": 4.16,
+          "component": "Groq copy and template fallback"
+        },
+        {
+          "type": "API unit",
+          "suite": "Groq copy",
+          "name": "uses valid Groq text from the Groq API",
+          "status": "passed",
+          "durationMs": 1.72,
+          "component": "Groq copy and template fallback"
+        },
+        {
+          "type": "API unit",
+          "suite": "Groq copy",
+          "name": "falls back when Groq adds a number that is not in the facts",
+          "status": "passed",
+          "durationMs": 0.94,
+          "component": "Groq copy and template fallback"
+        },
+        {
+          "type": "API unit",
+          "suite": "Groq copy",
+          "name": "falls back when Groq returns an error",
+          "status": "passed",
+          "durationMs": 0.48,
+          "component": "Groq copy and template fallback"
+        },
+        {
+          "type": "API unit",
+          "suite": "Groq copy",
+          "name": "falls back when the Groq request times out",
+          "status": "passed",
+          "durationMs": 2503.13,
+          "component": "Groq copy and template fallback"
+        }
+      ],
+      "total": 17,
+      "passed": 15,
+      "failed": 2
+    },
+    {
+      "module": "Map",
+      "phase": 6,
+      "tests": [
+        {
+          "type": "hosted browser",
+          "id": "UI-02",
+          "name": "Leaflet map loads OpenStreetMap tiles and draws points, shelters, and suggested runs",
+          "expected": "Tiles load from OpenStreetMap, collection points and shelters have markers, shelter markers use need colors, and suggestions are dashed lines",
+          "actual": "6 of 6 tiles loaded from a.tile.openstreetmap.org, b.tile.openstreetmap.org, and c.tile.openstreetmap.org. The map had 2 collection-point markers, a red Shelter A marker, an amber Shelter B marker, and 5 dashed suggestion lines. Attribution links for Leaflet and OpenStreetMap were present.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-03",
+          "name": "Layout fits a narrow viewport",
+          "expected": "No horizontal overflow at 500 pixels wide",
+          "actual": "At a 500-pixel viewport, the page had no horizontal overflow.",
+          "status": "passed"
+        }
+      ],
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "module": "Rupee appeals",
+      "phase": 6,
+      "sourceFiles": [
+        "packages/core/src/appeals.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "uses default unit prices and a default for other items",
+          "status": "passed",
+          "durationMs": 2.69
+        },
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "uses an edited unit price",
+          "status": "passed",
+          "durationMs": 0.58
+        },
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "rejects prices that are not whole rupees of 1 or more",
+          "status": "passed",
+          "durationMs": 1.94
+        },
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "calculates the gap from matching and the rupee amount",
+          "status": "passed",
+          "durationMs": 31.54
+        },
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "reports a covered gap when matching covers the need",
+          "status": "passed",
+          "durationMs": 0.98
+        },
+        {
+          "type": "core unit",
+          "suite": "rupee appeals",
+          "name": "encodes spaces in public need paths",
+          "status": "passed",
+          "durationMs": 0.23
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A1",
+          "name": "Appeal calculates the rupee gap",
+          "expected": "With Shelter A blanket need at 40, gap is 12, unit price ₹400, amount ₹4,800",
+          "actual": {
+            "gapQty": 12,
+            "unitPrice": 400,
+            "amountInr": 4800
+          },
+          "status": "passed",
+          "durationMs": 615,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A2",
+          "name": "Edited unit price changes the appeal amount",
+          "expected": "Blanket price ₹450 changes the appeal to ₹5,400",
+          "actual": {
+            "unitPrice": 450,
+            "amountInr": 5400,
+            "opened": true
+          },
+          "status": "passed",
+          "durationMs": 978,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A3",
+          "name": "Invalid unit prices are rejected",
+          "expected": "Prices 0, -5, and 10.5 return HTTP 400",
+          "actual": {
+            "statuses": [
+              400,
+              400,
+              400
+            ]
+          },
+          "status": "passed",
+          "durationMs": 1183,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A4",
+          "name": "Default prices cover every item",
+          "expected": "GET /prices lists blanket 400, jacket 700, rice 60, soap bars 30, and the other-item default",
+          "actual": {
+            "blanket": 400,
+            "jacket": 700,
+            "medicines": 50,
+            "rice": 60,
+            "soap bars": 30
+          },
+          "status": "passed",
+          "durationMs": 780,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A5",
+          "name": "Covered needs cannot open a new appeal",
+          "expected": "After restoring the blanket need to 12, the appeal shows gap 0 and opening it returns HTTP 409",
+          "actual": {
+            "gapQty": 0,
+            "covered": true,
+            "coveredOpenStatus": 409
+          },
+          "status": "passed",
+          "durationMs": 1666,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-A6",
+          "name": "Unknown appeal returns 404",
+          "expected": "GET /public/appeals/missing returns HTTP 404",
+          "actual": {
+            "status": 404
+          },
+          "status": "passed",
+          "durationMs": 517,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-06",
+          "name": "Public appeal page opens and states that it does not take payments",
+          "expected": "/appeals/need-shelter-a-blanket loads the appeal and says no payments are taken",
+          "actual": "The page showed “Shelter A : blanket appeal”, “The gap is covered.”, Share appeal, Copy link, and “This page does not take payments.” The seed blanket need is covered by donated stock.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-07",
+          "name": "Shelter desk shows an appeal action only when a gap exists",
+          "expected": "Covered seed needs show no “Raise funds for this gap” button",
+          "actual": "Shelter A needs were covered by matching stock, and the shelter desk showed no appeal button. The appeal calculation for an uncovered gap passed in API check P6-A1.",
+          "status": "passed"
+        }
+      ],
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "module": "Shareable alerts",
+      "phase": 6,
+      "sourceFiles": [
+        "apps/api/src/claims.test.ts"
+      ],
+      "tests": [
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 6 alerts, appeals, and briefs",
+          "name": "creates alerts for posted needs and for needs that turn red through age",
+          "status": "passed",
+          "durationMs": 4.41,
+          "component": "Alerts, public pages, appeals, and briefs API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 6 alerts, appeals, and briefs",
+          "name": "serves a public need whose id contains a space with current quantities and template text",
+          "status": "passed",
+          "durationMs": 2.61,
+          "component": "Alerts, public pages, appeals, and briefs API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 6 alerts, appeals, and briefs",
+          "name": "calculates a rupee appeal for the uncovered gap and applies an edited price",
+          "status": "passed",
+          "durationMs": 17.7,
+          "component": "Alerts, public pages, appeals, and briefs API"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "phase 6 alerts, appeals, and briefs",
+          "name": "returns template run briefs and leaves stock and claims unchanged",
+          "status": "passed",
+          "durationMs": 12.66,
+          "component": "Alerts, public pages, appeals, and briefs API"
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-S1",
+          "name": "Alerts exist for every seed need with share links",
+          "expected": "Four alerts, red first, each with a public URL and text",
+          "actual": [
+            {
+              "needId": "need-shelter-a-blanket",
+              "color": "red",
+              "source": "template",
+              "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-a-blanket"
+            },
+            {
+              "needId": "need-shelter-a-rice",
+              "color": "amber",
+              "source": "template",
+              "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-a-rice"
+            },
+            {
+              "needId": "need-shelter-b-jacket",
+              "color": "amber",
+              "source": "template",
+              "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-b-jacket"
+            },
+            {
+              "needId": "need-shelter-b-soap bars",
+              "color": "amber",
+              "source": "template",
+              "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-b-soap%20bars"
+            }
+          ],
+          "status": "passed",
+          "durationMs": 1388,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-S2",
+          "name": "Public need page data works for an id containing a space",
+          "expected": "GET /public/needs/need-shelter-b-soap%20bars returns outstanding 6 and its public path",
+          "actual": {
+            "outstanding": 6,
+            "publicPath": "/needs/need-shelter-b-soap%20bars",
+            "source": "template",
+            "nearestPoint": {
+              "pointId": "lajpat-nagar",
+              "name": "Lajpat Nagar",
+              "distanceKm": 5.4,
+              "available": 10
+            }
+          },
+          "status": "passed",
+          "durationMs": 484,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "deployed API",
+          "id": "P6-S3",
+          "name": "Unknown public need returns 404",
+          "expected": "GET /public/needs/missing returns HTTP 404",
+          "actual": {
+            "status": 404
+          },
+          "status": "passed",
+          "durationMs": 436,
+          "history": [
+            {
+              "run": 1,
+              "status": "passed"
+            },
+            {
+              "run": 2,
+              "status": "passed"
+            },
+            {
+              "run": 3,
+              "status": "passed"
+            },
+            {
+              "run": 4,
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-04",
+          "name": "Copy link provides the public need link",
+          "expected": "Copy link copies the link or shows it in a selected field",
+          "actual": "Copy link showed “Copy this link:” and a focused read-only field containing https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-a-blanket.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-05",
+          "name": "Public need page opens for an id containing a space",
+          "expected": "/needs/need-shelter-b-soap%20bars shows the need, nearest collection point, sharing controls, and other needs with red first",
+          "actual": "The page showed “Shelter B : 6 soap bars”, “Nearest collection point with soap bars: Lajpat Nagar, 5.4 km away, 10 available.”, Share alert, Copy link, and other needs beginning with the red Shelter A blanket need. Text source was template.",
+          "status": "passed"
+        }
+      ],
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "module": "Donazon wireframe redesign",
+      "phase": 6,
+      "sourceFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/Welcome.tsx",
+        "apps/web/src/DropCodeDialog.tsx",
+        "apps/web/src/ShareButton.tsx",
+        "apps/web/src/PublicPages.tsx",
+        "apps/web/src/feedback.tsx",
+        "apps/web/src/styles.css"
+      ],
+      "tests": [
+        {
+          "type": "hosted browser",
+          "id": "UI-R01",
+          "name": "Welcome page shows four role cards",
+          "expected": "Shared board, Coordinator, Shelter, and Volunteer cards are shown",
+          "actual": "Four role cards were shown.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R02",
+          "name": "Welcome page shows polaroid illustrations with Hindi and English captions",
+          "expected": "Four polaroids have Hindi captions",
+          "actual": "Four polaroid illustrations showed Hindi and English captions.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R03",
+          "name": "Chosen role is stored",
+          "expected": "donazon-role stores the chosen role",
+          "actual": "Choosing Coordinator stored coordinator in donazon-role.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R04",
+          "name": "Quantity stepper changes the quantity",
+          "expected": "The plus button increases the quantity",
+          "actual": "The quantity changed from 5 to 6.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R05",
+          "name": "Adding stock shows a success toast",
+          "expected": "A success toast confirms the added stock",
+          "actual": "Toast: “Logged 3 ui test blankets at Karol Bagh.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R06",
+          "name": "Invalid stock quantity shows an error toast",
+          "expected": "An error toast shows the validation message",
+          "actual": "Toast: “Quantity must be a whole number of 1 or more.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R07",
+          "name": "Unit price can be edited",
+          "expected": "Saving a unit price shows the new price",
+          "actual": "Toast confirmed the blanket unit price of ₹410. The default price was restored afterward.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R08",
+          "name": "Shelter can post a need",
+          "expected": "Posting a need shows a success toast",
+          "actual": "Toast: “Posted a need for 2 ui test towels.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R09",
+          "name": "Share alert opens the share panel",
+          "expected": "The panel offers copying, Email, Messages, and More",
+          "actual": "The share panel opened with copy options, Email, Messages, and More. Clipboard access was unavailable in the automated browser, so the panel showed the message in a selected field.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R10",
+          "name": "Share panel closes with Escape",
+          "expected": "Escape closes the panel",
+          "actual": "The panel closed after Escape.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R11",
+          "name": "Copy link opens the share panel",
+          "expected": "The panel shows the public link",
+          "actual": "The panel showed the public need link with Copy again, Email, Messages, More, and Open page.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R12",
+          "name": "Volunteer can claim a run",
+          "expected": "Claiming reserves the run",
+          "actual": "Toast confirmed 12 blankets reserved at Lajpat Nagar for Shelter A.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R13",
+          "name": "Volunteer can confirm pickup",
+          "expected": "Pickup moves the run to picked up",
+          "actual": "Toast: “Pickup confirmed for 12 blankets at Lajpat Nagar.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R14",
+          "name": "Volunteer can start the trip",
+          "expected": "The run moves to in transit",
+          "actual": "Toast: “Trip started with 12 blankets to Shelter A.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R15",
+          "name": "Volunteer can mark arrival",
+          "expected": "The run moves to arrived at shelter",
+          "actual": "Toast: “Arrived at Shelter A with 12 blankets.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R16",
+          "name": "Shelter desk shows the delivery drop code",
+          "expected": "The shelter sees a 6-digit code for the delivery",
+          "actual": "The shelter desk showed a 6-digit code for the delivery. The code is not recorded here.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R17",
+          "name": "Confirm delivery opens the drop-code dialog",
+          "expected": "The dialog has six digit boxes",
+          "actual": "The dialog opened with six digit boxes, Confirm delivery, and Cancel.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R18",
+          "name": "Wrong drop code shows an error inside the dialog",
+          "expected": "The error appears in the dialog",
+          "actual": "The dialog showed “That drop code is not correct.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R19",
+          "name": "Correct drop code confirms delivery",
+          "expected": "The shelter receives the delivery",
+          "actual": "Toast: “Shelter A received 12 blankets.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R20",
+          "name": "Volunteer can cancel a claim",
+          "expected": "Cancelling releases the claim",
+          "actual": "Toast: “Cancelled the claim for 10 kg of rice at Lajpat Nagar.”",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R21",
+          "name": "Donor tab opens shareable alerts",
+          "expected": "Donor switches to the shared board and scrolls to shareable alerts",
+          "actual": "The shared board opened and scrolled to the shareable alerts section.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R22",
+          "name": "Choose another role returns to the welcome page",
+          "expected": "The stored role is cleared",
+          "actual": "The welcome page opened and donazon-role was cleared.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R23",
+          "name": "Public need page shows the need and appeal cards",
+          "expected": "/needs/need-shelter-a-blanket shows both cards",
+          "actual": "The need card and rupee appeal card were shown side by side.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R24",
+          "name": "Public appeal page shows the appeal and need cards",
+          "expected": "/appeals/need-shelter-a-blanket shows both cards",
+          "actual": "The appeal card and need card were shown.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R25",
+          "name": "Mobile volunteer desk fits the screen",
+          "expected": "No horizontal overflow at 390 pixels",
+          "actual": "Horizontal overflow was 0 pixels.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R26",
+          "name": "Welcome fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R27",
+          "name": "Shared board fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R28",
+          "name": "Coordinator desk fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R29",
+          "name": "Shelter desk fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R30",
+          "name": "Volunteer desk fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R31",
+          "name": "Public need page fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R32",
+          "name": "Public appeal page fits desktop and mobile widths",
+          "expected": "No horizontal overflow at 1440 and 390 pixels, and no console errors",
+          "actual": "Horizontal overflow was 0 pixels at both widths, and the page logged no console errors.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "hosted browser",
+          "id": "UI-R33",
+          "name": "Reduced-motion preference disables movement",
+          "expected": "With prefers-reduced-motion: reduce, animations and smooth scrolling are disabled",
+          "actual": "With reduced motion, scroll behavior was auto and animation and transition durations were 0.000001s. Without it, scroll behavior was smooth, role cards animated for 0.7s, and polaroids animated for 0.9s.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        },
+        {
+          "type": "build",
+          "id": "UI-R34",
+          "name": "Frontend build succeeds",
+          "expected": "npm run build completes TypeScript checking and the Vite build",
+          "actual": "The build succeeded and produced the JavaScript and CSS bundles, logo, favicon, and four polaroid illustrations.",
+          "status": "passed",
+          "component": "Donazon wireframe redesign"
+        }
+      ],
+      "total": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    {
+      "module": "Role accounts",
+      "phase": 7,
+      "sourceFiles": [
+        "apps/api/src/auth.ts",
+        "apps/api/src/handler.ts",
+        "apps/api/src/claims.test.ts",
+        "apps/web/src/auth.ts",
+        "apps/web/src/AuthPages.tsx",
+        "apps/web/src/App.tsx"
+      ],
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "tests": [
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "role accounts",
+          "name": "keeps the shared board, alerts, suggestions, and public pages open without sign-in",
+          "status": "passed"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "role accounts",
+          "name": "rejects protected actions without a sign-in",
+          "status": "passed"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "role accounts",
+          "name": "refuses actions that belong to another role",
+          "status": "passed"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "role accounts",
+          "name": "allows each role to perform its own actions and reports the signed-in account",
+          "status": "passed"
+        },
+        {
+          "type": "API tests with mocked DynamoDB",
+          "suite": "role accounts",
+          "name": "records claims under the signed-in volunteer and lets only that volunteer change them",
+          "status": "passed"
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-01",
+          "name": "Demo accounts sign in with their own roles",
+          "expected": "Coordinator, shelter, and volunteer demo accounts sign in and /auth/me reports the matching role",
+          "actual": {
+            "coordinator": {
+              "name": "Demo Coordinator",
+              "email": "coordinator@donazon.demo",
+              "role": "coordinator"
+            },
+            "shelter": {
+              "name": "Demo Shelter",
+              "email": "shelter@donazon.demo",
+              "role": "shelter"
+            },
+            "volunteer": {
+              "name": "Demo Volunteer",
+              "email": "volunteer@donazon.demo",
+              "role": "volunteer"
+            }
+          },
+          "status": "passed",
+          "durationMs": 1336
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-02",
+          "name": "Protected actions reject requests without sign-in",
+          "expected": "Stock, needs, prices, appeals, claims, checkpoints, and drop codes return HTTP 401 without a token",
+          "actual": {
+            "POST /points/karol-bagh/stock": 401,
+            "PUT /prices/blanket": 401,
+            "POST /needs": 401,
+            "PATCH /needs/need-shelter-a-blanket": 401,
+            "POST /appeals/need-shelter-a-blanket": 401,
+            "GET /shelter/drop-codes": 401,
+            "POST /claims": 401,
+            "POST /claims/missing/pickup": 401,
+            "POST /claims/missing/deliver": 401,
+            "POST /claims/missing/drop-code": 401,
+            "POST /claims/missing/return": 401
+          },
+          "status": "passed",
+          "durationMs": 4563
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-03",
+          "name": "Signed-in accounts cannot use another role's actions",
+          "expected": "Wrong-role requests return HTTP 403 and leave stock unchanged",
+          "actual": {
+            "POST /points/karol-bagh/stock as volunteer": 403,
+            "POST /points/karol-bagh/stock as shelter": 403,
+            "PUT /prices/blanket as shelter": 403,
+            "POST /needs as coordinator": 403,
+            "PATCH /needs/need-shelter-a-blanket as volunteer": 403,
+            "GET /shelter/drop-codes as volunteer": 403,
+            "GET /shelter/drop-codes as coordinator": 403,
+            "POST /claims/missing/drop-code as volunteer": 403,
+            "POST /claims/missing/return as shelter": 403,
+            "POST /claims as coordinator": 403,
+            "POST /claims/missing/transit as coordinator": 403,
+            "POST /claims/missing/deliver as shelter": 403
+          },
+          "status": "passed",
+          "durationMs": 7593
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-04",
+          "name": "Public pages and the shared board stay open without sign-in",
+          "expected": "Board, alerts, activity, suggestions, claims, prices, and public need and appeal pages return HTTP 200 without a token",
+          "actual": {
+            "/health": 200,
+            "/board": 200,
+            "/alerts": 200,
+            "/activity": 200,
+            "/suggestions": 200,
+            "/claims": 200,
+            "/prices": 200,
+            "/public/needs/need-shelter-a-blanket": 200,
+            "/public/appeals/need-shelter-a-blanket": 200
+          },
+          "status": "passed",
+          "durationMs": 4287
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-05",
+          "name": "Cognito user pool sends verification codes by email and keeps roles fixed",
+          "expected": "Pool uses email sign-in and Cognito email delivery, and custom:role cannot be changed after signup",
+          "actual": {
+            "pool": "donazon-users",
+            "emailDelivery": "COGNITO_DEFAULT",
+            "roleMutable": false,
+            "demo": [
+              {
+                "email": "coordinator@donazon.demo",
+                "status": "CONFIRMED",
+                "role": "coordinator"
+              },
+              {
+                "email": "shelter@donazon.demo",
+                "status": "CONFIRMED",
+                "role": "shelter"
+              },
+              {
+                "email": "volunteer@donazon.demo",
+                "status": "CONFIRMED",
+                "role": "volunteer"
+              }
+            ],
+            "corsAllowHeaders": "authorization,content-type"
+          },
+          "status": "passed",
+          "durationMs": 5209
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-01",
+          "name": "welcome shows Kindness, delivered.",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-02",
+          "name": "rejected slogan absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-03",
+          "name": "introduction is longer and genuine",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-04",
+          "name": "four role descriptions have multiple sentences",
+          "actual": "[\"See donated stock at each collection point, the needs shelters have posted, and the runs volunteers are carrying. Share an alert for a need that still needs help. Anyone can open this board without signing in.\", \"Record donated items when they arrive at a collection point and keep the stock count accurate. Confirm pickups and returns, and set the unit prices used for rupee appeals. Sign in or create a coordinator account to open this desk.\", \"Post what your shelter needs, change the quantity, and mark a need urgent when people are waiting. See the delivery drop code for each incoming run, and open a rupee appeal when donations cannot cover a need. Sign in or create a shelter account to open this desk.\", \"Choose a suggested run and reserve the donated items for pickup. Carry them to the shelter, update the trip as you go, and enter the shelter’s delivery code when you arrive. Sign in or create a volunteer account to open this desk.\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-05",
+          "name": "polaroid captions are longer first-person Hindi messages",
+          "actual": "[\"आज Donazon से हमारे आश्रय में कंबल, साबुन और रोज़ का सामान पहुँचा। स्वयंसेवक खुद दरवाज़े तक लेकर आईं। हमें यह सामान बहुत ज़रूरी था। मैं बहुत खुश हूँ, और दिल से धन्यवाद कहना चाहती हूँ।\", \"हमें Donazon से कंबल, चावल और साबुन मिला। घर में राशन कम पड़ रहा था, और रात को ठंड भी लगती थी। अब बच्चों के पास ओढ़ने को कंबल है। यह मदद हमारे बहुत काम आई। धन्यवाद।\", \"आश्रय में जैकेट, चावल, साबुन और दवाइयाँ समय पर पहुँच गईं। हम सब मिलकर सामान संभाल रहे हैं, ताकि हर ज़रूरतमंद तक पहुँच सके। Donazon की टीम और स्वयंसेवकों का बहुत-बहुत धन्यवाद।\", \"आज पूरा परिवार और पड़ोस के लोग साथ खड़े हैं, क्योंकि Donazon से सामान आ गया है। बच्चों के कपड़े, कंबल और राशन देखकर सब मुस्कुरा रहे हैं। हमें यह मदद मिली, और हम बहुत खुश हैं। धन्यवाद।\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-06",
+          "name": "role cards offer sign in or sign up",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-07",
+          "name": "welcome desktop has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-08",
+          "name": "shared board opens without sign-in",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-09",
+          "name": "visitor sees sign-in tabs instead of direct desk tabs",
+          "actual": "[\"Board\", \"Coordinator sign in\", \"Shelter Lead sign in\", \"Volunteer sign in\", \"Donor\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-10",
+          "name": "coordinator tab opens coordinator sign-in",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-11",
+          "name": "coordinator card opens its sign-in page",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-12",
+          "name": "coordinator sign-in page shows demo account",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-13",
+          "name": "demo coordinator signs in to its desk",
+          "actual": "Demo Coordinator | Coordinator account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-14",
+          "name": "coordinator desk has no choose another role",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-15",
+          "name": "coordinator session remains after refresh",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-16",
+          "name": "coordinator top bar does not offer other role desks",
+          "actual": "[\"Board\", \"My Coordinator desk\", \"Donor\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-17",
+          "name": "signed-in coordinator can view public shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-18",
+          "name": "coordinator sign out returns to welcome and clears session",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-19",
+          "name": "shelter card opens its sign-in page",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-20",
+          "name": "shelter sign-in page shows demo account",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-21",
+          "name": "demo shelter signs in to its desk",
+          "actual": "Demo Shelter | Shelter account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-22",
+          "name": "shelter desk has no choose another role",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-23",
+          "name": "shelter session remains after refresh",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-24",
+          "name": "shelter top bar does not offer other role desks",
+          "actual": "[\"Board\", \"My Shelter desk\", \"Donor\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-25",
+          "name": "signed-in shelter can view public shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-26",
+          "name": "shelter sign out returns to welcome and clears session",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-27",
+          "name": "volunteer card opens its sign-in page",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-28",
+          "name": "volunteer sign-in page shows demo account",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-29",
+          "name": "demo volunteer signs in to its desk",
+          "actual": "Demo Volunteer | Volunteer account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-30",
+          "name": "volunteer desk has no choose another role",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-31",
+          "name": "volunteer session remains after refresh",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-32",
+          "name": "volunteer name comes from account",
+          "actual": "Demo Volunteer",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-33",
+          "name": "volunteer name is read only",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-34",
+          "name": "volunteer top bar does not offer other role desks",
+          "actual": "[\"Board\", \"My Volunteer desk\", \"Donor\"]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-35",
+          "name": "signed-in volunteer can view public shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-36",
+          "name": "volunteer sign out returns to welcome and clears session",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-37",
+          "name": "volunteer account cannot sign in on coordinator page",
+          "actual": "This account is a Volunteer account. Use the Volunteer sign-in page, or create a Coordinator account with a different email.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-38",
+          "name": "signup form lets the user choose a role",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-39",
+          "name": "signup heading follows chosen role",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-40",
+          "name": "forgot password asks for email and offers reset code",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-41",
+          "name": "old stored role does not open coordinator desk",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-42",
+          "name": "public need page opens without sign-in",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-43",
+          "name": "public appeal page opens without sign-in",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-44",
+          "name": "welcome mobile has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-45",
+          "name": "sign-in mobile has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-46",
+          "name": "signup mobile has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-47",
+          "name": "shelter desk mobile has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-UI-48",
+          "name": "no browser console errors",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-01",
+          "name": "coordinator adds stock from the desk with signed-in token",
+          "actual": "The first attempt clicked the form before entering an item name, so the required field stopped submission. With blanket entered, the request to /api/points/karol-bagh/stock included the Bearer token and returned HTTP 200. Karol Bagh blankets changed from 8 to 13, and the toast said “Logged 5 blankets at Karol Bagh.” Seed data was restored afterward.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-02",
+          "name": "coordinator stock change shows no sign-in error",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-03",
+          "name": "shelter desk loads drop codes",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-04",
+          "name": "shelter token reads drop codes and cannot add coordinator stock",
+          "actual": "{\"codes\": 200, \"stock\": 403, \"stockBody\": {\"error\": \"This action is only available to a signed-in coordinator. Your account is a shelter account.\"}}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-05",
+          "name": "volunteer token cannot read drop codes or post shelter needs",
+          "actual": "{\"codes\": 403, \"need\": 403}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-06",
+          "name": "unverified account is sent to email verification code screen",
+          "actual": "VOLUNTEER ACCOUNT |  | Verify your email |  | Volunteers claim suggested runs, pick up donated items, update the trip, and confirm delivery with the shelter’s delivery code. |  | Account verification code sent to success@simulator.amazonses.com |  | Account verification code | Enter the 6-digit code",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-07",
+          "name": "incorrect verification code is rejected",
+          "actual": "That verification code is not correct. Check the code in your email and try again.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "AUTH-ACTION-08",
+          "name": "resend code button is available",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "deployed Cognito",
+          "id": "AUTH-EMAIL-01",
+          "name": "Signup creates an unverified account and Cognito sends the verification code by email",
+          "expected": "New account is UNCONFIRMED, cannot sign in before verification, and resending the code reports email delivery",
+          "actual": "A signup for success@simulator.amazonses.com created an UNCONFIRMED volunteer account. Sign-in before verification returned UserNotConfirmedException. ResendConfirmationCode returned DeliveryMedium EMAIL and destination s***@s***. The first signup response itself returned LimitExceededException. The test account was deleted afterward. Delivery into a real inbox was not inspected.",
+          "status": "passed"
+        },
+        {
+          "type": "deployed Cognito",
+          "id": "AUTH-ROLE-01",
+          "name": "Account role cannot be changed after the account is created",
+          "expected": "Changing custom:role is rejected",
+          "actual": "AdminUpdateUserAttributes on volunteer@donazon.demo returned “user.custom:role: Attribute cannot be updated.” The role stayed volunteer.",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "module": "Welcome page messages",
+      "phase": 7,
+      "sourceFiles": [
+        "apps/web/src/Welcome.tsx"
+      ],
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "tests": [
+        {
+          "type": "hosted browser",
+          "id": "WELCOME-01",
+          "name": "First page shows the slogan Kindness, delivered.",
+          "actual": "The header note and the line under the introduction show “Kindness, delivered.”",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "WELCOME-02",
+          "name": "Rejected slogan is absent",
+          "actual": "“A donation counts when it arrives.” and “दान तभी पूरा” do not appear on the hosted first page or in the hosted bundle.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "WELCOME-03",
+          "name": "Introduction and role descriptions are longer",
+          "actual": "The introduction has three sentences about connecting donations with shelter needs. Each of the four role cards has a description of three sentences matching that role’s actions.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "WELCOME-04",
+          "name": "Polaroid captions are longer first-person Hindi messages",
+          "actual": "The four photo polaroids show first-person Hindi messages of three or four sentences, as requested in the separate welcome-page update.",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "module": "Home board, volunteer wording, and public board privacy",
+      "phase": 7,
+      "total": 95,
+      "passed": 95,
+      "failed": 0,
+      "tests": [
+        {
+          "type": "hosted web app",
+          "id": "INT-03",
+          "name": "Hosted bundle contains the map, sharing, appeal, home sections, and volunteer wording",
+          "expected": "JavaScript bundle includes Leaflet, OpenStreetMap attribution, Share alert, Copy link, the home introduction, polaroid photos, the drop-code dialog, the share panel, volunteer wording, and shelter activity",
+          "actual": {
+            "asset": "assets/index-BuxzobFU.js",
+            "found": [
+              "leaflet",
+              "OpenStreetMap",
+              "contributors",
+              "Share alert",
+              "Copy link",
+              "Welcome to Donazon",
+              "/polaroids/delivery-doorway.jpg",
+              "Confirm delivery",
+              "Message copied",
+              "Kindness, delivered.",
+              "Create a ",
+              "Account verification code",
+              "coordinator@donazon.demo",
+              "Donazon connects people who give",
+              "Volunteer for this run",
+              "Volunteer for a run",
+              "Cancel my run",
+              "Shelter activity"
+            ]
+          },
+          "status": "passed"
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-04",
+          "name": "Public pages and the shared board stay open without sign-in",
+          "expected": "Board, alerts, suggestions, claims, prices, and public need and appeal pages return HTTP 200 without a token",
+          "actual": {
+            "/health": 200,
+            "/board": 200,
+            "/alerts": 200,
+            "/suggestions": 200,
+            "/claims": 200,
+            "/prices": 200,
+            "/public/needs/need-shelter-a-blanket": 200,
+            "/public/appeals/need-shelter-a-blanket": 200
+          },
+          "status": "passed"
+        },
+        {
+          "type": "deployed API",
+          "id": "AUTH-06",
+          "name": "Activity is available only to a signed-in shelter account",
+          "expected": "GET /activity returns 401 without sign-in, 403 for coordinator and volunteer accounts, and 200 for a shelter account",
+          "actual": {
+            "anonymous": 401,
+            "coordinator": 403,
+            "volunteer": 403,
+            "shelter": 200
+          },
+          "status": "passed"
+        },
+        {
+          "type": "automated",
+          "id": "UNIT-ACTIVITY",
+          "name": "API unit test allows only a signed-in shelter account to read activity",
+          "actual": "Included in the 40 passing API tests.",
+          "status": "passed"
+        },
+        {
+          "type": "build",
+          "id": "BUILD-HOME",
+          "name": "Frontend and API builds",
+          "actual": "The frontend TypeScript check and Vite build succeeded, and the API bundle built.",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-01",
+          "name": "desktop visitor: opens on the shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-02",
+          "name": "desktop visitor: coordinator, shelter, and volunteer cards are at the top",
+          "actual": "['Coordinator', 'Shelter', 'Volunteer']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-03",
+          "name": "desktop visitor: shared board card is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-04",
+          "name": "desktop visitor: welcome introduction is shown",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-05",
+          "name": "desktop visitor: role cards are above the board and images are below it",
+          "actual": "{'roles': 90.390625, 'board': 1026.796875, 'reel': 4512.859375, 'photos': 4631.609375}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-06",
+          "name": "desktop visitor: kindness reel is below the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-07",
+          "name": "desktop visitor: four delivery photos are shown",
+          "actual": "['/polaroids/delivery-doorway.jpg', '/polaroids/delivery-handoff.jpg', '/polaroids/delivery-received.jpg', '/polaroids/delivery-together.jpg']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-08",
+          "name": "desktop visitor: Hindi captions remain",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-09",
+          "name": "desktop visitor: suggested runs use Volunteer for this run",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-10",
+          "name": "desktop visitor: volunteer link says Volunteer for a run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-11",
+          "name": "desktop visitor: claim wording, run briefs, and source notes are absent",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-12",
+          "name": "desktop visitor: claimed runs section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-13",
+          "name": "desktop visitor: activity section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-14",
+          "name": "desktop visitor: map description mentions collection points, shelters, and suggested runs",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-15",
+          "name": "desktop visitor: map legend has no claimed run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-16",
+          "name": "desktop visitor: no horizontal overflow",
+          "actual": "{'overflow': 0, 'scrolled': 0, 'content': 1200, 'roles': 1148.8125}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-17",
+          "name": "suggested run accessible labels use volunteer wording",
+          "actual": "['Volunteer for the run from Lajpat Nagar to Shelter A', 'Volunteer for the run from Lajpat Nagar to Shelter B', 'Volunteer for the run from Karol Bagh to Shelter B', 'Volunteer for the run from Lajpat Nagar to Shelter B']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-18",
+          "name": "public home does not request activity",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-19",
+          "name": "coordinator card opens Coordinator sign-in",
+          "actual": "Sign in as Coordinator",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-20",
+          "name": "coordinator card leads to Coordinator signup",
+          "actual": "Create a Coordinator account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-21",
+          "name": "coordinator sign-in back link returns to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-22",
+          "name": "shelter card opens Shelter sign-in",
+          "actual": "Sign in as Shelter",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-23",
+          "name": "shelter card leads to Shelter signup",
+          "actual": "Create a Shelter account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-24",
+          "name": "shelter sign-in back link returns to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-25",
+          "name": "volunteer card opens Volunteer sign-in",
+          "actual": "Sign in as Volunteer",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-26",
+          "name": "volunteer card leads to Volunteer signup",
+          "actual": "Create a Volunteer account",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-27",
+          "name": "volunteer sign-in back link returns to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-28",
+          "name": "public need page has no text source label",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-29",
+          "name": "public appeal page has no text source label",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-30",
+          "name": "a finished delivery already exists for the history check",
+          "actual": "1",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-31",
+          "name": "desktop visitor with a finished delivery: opens on the shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-32",
+          "name": "desktop visitor with a finished delivery: coordinator, shelter, and volunteer cards are at the top",
+          "actual": "['Coordinator', 'Shelter', 'Volunteer']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-33",
+          "name": "desktop visitor with a finished delivery: shared board card is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-34",
+          "name": "desktop visitor with a finished delivery: welcome introduction is shown",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-35",
+          "name": "desktop visitor with a finished delivery: role cards are above the board and images are below it",
+          "actual": "{'roles': 90.390625, 'board': 1026.796875, 'reel': 4512.859375, 'photos': 4631.609375}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-36",
+          "name": "desktop visitor with a finished delivery: kindness reel is below the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-37",
+          "name": "desktop visitor with a finished delivery: four delivery photos are shown",
+          "actual": "['/polaroids/delivery-doorway.jpg', '/polaroids/delivery-handoff.jpg', '/polaroids/delivery-received.jpg', '/polaroids/delivery-together.jpg']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-38",
+          "name": "desktop visitor with a finished delivery: Hindi captions remain",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-39",
+          "name": "desktop visitor with a finished delivery: suggested runs use Volunteer for this run",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-40",
+          "name": "desktop visitor with a finished delivery: volunteer link says Volunteer for a run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-41",
+          "name": "desktop visitor with a finished delivery: claim wording, run briefs, and source notes are absent",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-42",
+          "name": "desktop visitor with a finished delivery: claimed runs section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-43",
+          "name": "desktop visitor with a finished delivery: activity section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-44",
+          "name": "desktop visitor with a finished delivery: map description mentions collection points, shelters, and suggested runs",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-45",
+          "name": "desktop visitor with a finished delivery: map legend has no claimed run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-46",
+          "name": "desktop visitor with a finished delivery: no horizontal overflow",
+          "actual": "{'overflow': 0, 'scrolled': 0, 'content': 1200, 'roles': 1148.8125}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-47",
+          "name": "finished delivery is not listed on the public board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-48",
+          "name": "GET /activity requires a shelter account",
+          "actual": "{'anonymous': 401, 'coordinator': 403, 'volunteer': 403, 'shelter': 200}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-49",
+          "name": "shelter desk shows shelter activity",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-50",
+          "name": "shelter activity includes the finished delivery",
+          "actual": "Shelter activity\nShelter A received 10 kg of rice from Demo Volunteer, confirmed with the shelter drop code.\n20/12/2026, 11:10:07 pm\nDemo Volunteer arrived at Shelter A with 10 kg of rice.\n20/12/2026, 11:10:02 pm\nDemo Volunteer is in transit with 10 kg of rice from Lajpat Nagar to Shelter A.\n20/12/2026, 11:10:00 pm\nDemo Volunteer picked up 10 kg of rice at Lajpat Nagar for Shelter A.\n20/12/2026, 11:09:57 pm\nDemo Volunteer reserved 10 kg of rice at Lajpat Nagar for Shelter A. Pickup by 2026-12-20",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-51",
+          "name": "shelter sidebar links to shelter activity",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-52",
+          "name": "logo returns a signed-in shelter account to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-53",
+          "name": "Home link returns to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-54",
+          "name": "signed-in shelter account starts on the board after opening the site",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-55",
+          "name": "signed-in shelter card offers its desk",
+          "actual": "Open my shelter desk",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-56",
+          "name": "signed-in shelter card opens the shelter desk",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-57",
+          "name": "volunteer desk uses volunteer wording",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-58",
+          "name": "volunteer desk has no run brief boxes",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-59",
+          "name": "volunteer desk keeps the volunteer's own runs",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-60",
+          "name": "Volunteer for this run reserves a run",
+          "actual": "{'before': 1, 'after': 2, 'reserved': 1}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-61",
+          "name": "volunteer desk offers Cancel my run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-62",
+          "name": "cancelling says Cancelled your run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-63",
+          "name": "sidebar logo returns a signed-in volunteer to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-64",
+          "name": "signed-in volunteer card opens the volunteer desk",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-65",
+          "name": "coordinator desk still shows claimed runs",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-66",
+          "name": "signed-in coordinator starts on the board after opening the site",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-67",
+          "name": "signed-in coordinator card opens the coordinator desk",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-68",
+          "name": "mobile visitor: opens on the shared board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-69",
+          "name": "mobile visitor: coordinator, shelter, and volunteer cards are at the top",
+          "actual": "['Coordinator', 'Shelter', 'Volunteer']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-70",
+          "name": "mobile visitor: shared board card is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-71",
+          "name": "mobile visitor: welcome introduction is shown",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-72",
+          "name": "mobile visitor: role cards are above the board and images are below it",
+          "actual": "{'roles': 263.65625, 'board': 2192.4375, 'reel': 9469.171875, 'photos': 9578.34375}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-73",
+          "name": "mobile visitor: kindness reel is below the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-74",
+          "name": "mobile visitor: four delivery photos are shown",
+          "actual": "['/polaroids/delivery-doorway.jpg', '/polaroids/delivery-handoff.jpg', '/polaroids/delivery-received.jpg', '/polaroids/delivery-together.jpg']",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-75",
+          "name": "mobile visitor: Hindi captions remain",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-76",
+          "name": "mobile visitor: suggested runs use Volunteer for this run",
+          "actual": "4",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-77",
+          "name": "mobile visitor: volunteer link says Volunteer for a run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-78",
+          "name": "mobile visitor: claim wording, run briefs, and source notes are absent",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-79",
+          "name": "mobile visitor: claimed runs section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-80",
+          "name": "mobile visitor: activity section is absent",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-81",
+          "name": "mobile visitor: map description mentions collection points, shelters, and suggested runs",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-82",
+          "name": "mobile visitor: map legend has no claimed run",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-83",
+          "name": "mobile visitor: no horizontal overflow",
+          "actual": "{'overflow': 0, 'scrolled': 0, 'content': 390, 'roles': 361.21875}",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-84",
+          "name": "mobile role cards fit the screen",
+          "actual": "[319, 319, 319]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-85",
+          "name": "mobile volunteer card opens sign-in",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-86",
+          "name": "mobile sign-in has no horizontal overflow",
+          "actual": "0",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-87",
+          "name": "mobile top-bar logo returns to the board",
+          "actual": "As expected",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-88",
+          "name": "desktop pages logged no console errors",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-89",
+          "name": "mobile pages logged no console errors",
+          "actual": "[]",
+          "status": "passed"
+        },
+        {
+          "type": "hosted browser",
+          "id": "HOME-UI-SHELTER-B",
+          "name": "Shelter B activity excludes Shelter A delivery activity",
+          "actual": "With Shelter A selected, the shelter desk listed the Shelter A rice delivery and blanket run. After selecting Shelter B, the activity section showed 'No activity yet.'",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "area": "Groq copy",
+      "observation": "Groq returned HTTP 429: “Rate limit reached for model `openai/gpt-oss-20b` ... on requests per day (RPD): Limit 100, Used 100”. After that, alerts and run briefs used template text and reported source template."
+    },
+    {
+      "area": "Groq copy",
+      "observation": "Before the limit was reached, generated alert text included “We need 10 bags”, while rice is measured in kilograms, and “urgently needs 8 amber jackets” for a routine amber need."
+    },
+    {
+      "area": "Groq copy",
+      "observation": "In run 2, a Groq claim brief said “Deliver 6 kg of rice to Shelter A at Lajpat Nagar.” Lajpat Nagar is the collection point, so the destination wording is confusing."
+    },
+    {
+      "area": "Run-brief template",
+      "observation": "The suggestion brief template says “4.3 km by road from Shelter A”, repeating the shelter name as the origin of the distance."
+    },
+    {
+      "area": "Scheduled maintenance",
+      "observation": "In run 2, the manual scheduled-event invocation returned expired 0 and aged 0. The EventBridge rule runs every minute and can process expiry or aging before the manual invocation. Run 3 checked the resulting claim and need state and passed."
+    },
+    {
+      "area": "Donazon wireframe redesign",
+      "observation": "The frontend was redeployed to Amplify as deployment job 12. The Lambda function was last modified before this deployment and kept its environment variables, including GROQ_API_KEY and GROQ_MODEL. During the redesign checks, Groq returned HTTP 429, so P6-G1 and P6-G2 again received template text."
+    }
+  ]
+}

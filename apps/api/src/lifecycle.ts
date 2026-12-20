@@ -630,6 +630,10 @@ export async function runMaintenance(): Promise<{ expired: number; aged: number 
   maintenanceRunning = task;
   try {
     await task;
+    const { ensureAlerts } = await import("./sharing");
+    await ensureAlerts();
+  } catch (error) {
+    if (!(error instanceof Error && error.name === "ResourceNotFoundException")) throw error;
   } finally {
     maintenanceRunning = null;
   }

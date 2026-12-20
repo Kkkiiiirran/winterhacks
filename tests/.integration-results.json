@@ -1,0 +1,995 @@
+{
+  "api": "https://cqlc4odbeb.execute-api.us-east-1.amazonaws.com",
+  "site": "https://main.d2djn7fofpnemq.amplifyapp.com",
+  "finishedAt": "2026-12-20T18:01:09.930Z",
+  "checks": [
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-01",
+      "name": "Health endpoint reports the deployed phase",
+      "expected": "HTTP 200 with service blanket-run and phase 6",
+      "actual": {
+        "ok": true,
+        "service": "blanket-run",
+        "phase": 6
+      },
+      "status": "passed",
+      "durationMs": 914
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-02",
+      "name": "Seed board lists collection points and shelter needs",
+      "expected": "Lajpat Nagar 20 blankets, 6 jackets, 15 kg rice, 10 soap bars; Karol Bagh 8 blankets, 10 jackets, 5 kg rice, 12 soap bars; 4 seed needs",
+      "actual": {
+        "points": 2,
+        "needs": [
+          "need-shelter-a-blanket: 12 red",
+          "need-shelter-a-rice: 10 amber",
+          "need-shelter-b-jacket: 8 amber",
+          "need-shelter-b-soap bars: 6 amber"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 1728
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-03",
+      "name": "Coordinator adds donated stock",
+      "expected": "Adding 3 blankets at Karol Bagh changes available blankets from 8 to 11 and writes activity",
+      "actual": {
+        "karolBaghBlanketsAvailable": 11
+      },
+      "status": "passed",
+      "durationMs": 3702
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-04",
+      "name": "Invalid stock quantity is rejected",
+      "expected": "Quantity 0 and quantity 1.5 return HTTP 400 and stock stays unchanged",
+      "actual": {
+        "statuses": [
+          400,
+          400,
+          400
+        ]
+      },
+      "status": "passed",
+      "durationMs": 2219
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-05",
+      "name": "Shelter posts a need and duplicate needs are rejected",
+      "expected": "Shelter B medicines need for 5 is created with HTTP 201; repeating it as MEDICINES returns HTTP 409",
+      "actual": {
+        "created": 201,
+        "duplicate": 409,
+        "duplicateError": "Shelter B already has an open MEDICINES need."
+      },
+      "status": "passed",
+      "durationMs": 1256
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-06",
+      "name": "Shelter updates quantity and urgent flag",
+      "expected": "Shelter B medicines need changes to required 4 and urgent true, and becomes red",
+      "actual": {
+        "required": 4,
+        "urgent": true,
+        "color": "red"
+      },
+      "status": "passed",
+      "durationMs": 2282
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-07",
+      "name": "Unknown routes return 404",
+      "expected": "GET /unknown returns HTTP 404",
+      "actual": {
+        "status": 404,
+        "error": "Route not found."
+      },
+      "status": "passed",
+      "durationMs": 343
+    },
+    {
+      "kind": "module",
+      "module": "Shared board",
+      "id": "P1-08",
+      "name": "CORS preflight allows browser requests",
+      "expected": "OPTIONS returns 204 and allows GET, POST, PATCH, PUT",
+      "actual": {
+        "status": 204,
+        "methods": "GET,OPTIONS,PATCH,POST,PUT",
+        "origin": "*"
+      },
+      "status": "passed",
+      "durationMs": 284
+    },
+    {
+      "kind": "module",
+      "module": "Nearby matching",
+      "id": "P2-01",
+      "name": "Seed suggestions use road distances",
+      "expected": "Shelter A gets 12 blankets from Lajpat Nagar about 4.3 km by road; every suggestion is labelled road",
+      "actual": [
+        "need-shelter-a-blanket <- Lajpat Nagar: 12 blanket, 4.3 km road",
+        "need-shelter-a-rice <- Lajpat Nagar: 10 rice, 4.3 km road",
+        "need-shelter-b-jacket <- Lajpat Nagar: 6 jacket, 5.4 km road",
+        "need-shelter-b-jacket <- Karol Bagh: 2 jacket, 11.1 km road",
+        "need-shelter-b-soap bars <- Lajpat Nagar: 6 soap bars, 5.4 km road"
+      ],
+      "status": "passed",
+      "durationMs": 637
+    },
+    {
+      "kind": "module",
+      "module": "Nearby matching",
+      "id": "P2-02",
+      "name": "Suggestions only use the same item as the need",
+      "expected": "No suggestion has an item type different from its shelter need",
+      "actual": {
+        "suggestions": 5,
+        "mismatches": 0,
+        "jacketSuggestions": [
+          "Lajpat Nagar 6",
+          "Karol Bagh 2"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 1095
+    },
+    {
+      "kind": "module",
+      "module": "Nearby matching",
+      "id": "P2-03",
+      "name": "Urgent red needs are suggested first",
+      "expected": "The first suggestion belongs to the urgent Shelter A blanket need",
+      "actual": {
+        "first": "need-shelter-a-blanket"
+      },
+      "status": "passed",
+      "durationMs": 549
+    },
+    {
+      "kind": "module",
+      "module": "Nearby matching",
+      "id": "P2-04",
+      "name": "Reading suggestions does not change stock",
+      "expected": "Two suggestion reads return the same allocation and leave inventory and activity unchanged",
+      "actual": {
+        "suggestions": 5,
+        "stockUnchanged": true
+      },
+      "status": "passed",
+      "durationMs": 2283
+    },
+    {
+      "kind": "module",
+      "module": "Nearby matching",
+      "id": "P2-05",
+      "name": "Uncovered quantity is reported when stock is insufficient",
+      "expected": "Raising Shelter A blanket need to 40 allocates the 20 + 8 available blankets and leaves 12 uncovered",
+      "actual": {
+        "allocated": 28,
+        "uncovered": {
+          "needId": "need-shelter-a-blanket",
+          "shelterId": "shelter-a",
+          "shelterName": "Shelter A",
+          "itemType": "blanket",
+          "itemName": "blanket",
+          "unmetQty": 12,
+          "urgent": true,
+          "color": "red",
+          "reason": "Shelter A still has 12 blankets uncovered because matching blanket stock is not available."
+        }
+      },
+      "status": "passed",
+      "durationMs": 1089
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A1",
+      "name": "Appeal calculates the rupee gap",
+      "expected": "With Shelter A blanket need at 40, gap is 12, unit price ₹400, amount ₹4,800",
+      "actual": {
+        "gapQty": 12,
+        "unitPrice": 400,
+        "amountInr": 4800
+      },
+      "status": "passed",
+      "durationMs": 1124
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A2",
+      "name": "Edited unit price changes the appeal amount",
+      "expected": "Blanket price ₹450 changes the appeal to ₹5,400",
+      "actual": {
+        "unitPrice": 450,
+        "amountInr": 5400,
+        "opened": true
+      },
+      "status": "passed",
+      "durationMs": 1599
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A3",
+      "name": "Invalid unit prices are rejected",
+      "expected": "Prices 0, -5, and 10.5 return HTTP 400",
+      "actual": {
+        "statuses": [
+          400,
+          400,
+          400
+        ]
+      },
+      "status": "passed",
+      "durationMs": 1505
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A4",
+      "name": "Default prices cover every item",
+      "expected": "GET /prices lists blanket 400, jacket 700, rice 60, soap bars 30, and the other-item default",
+      "actual": {
+        "blanket": 400,
+        "jacket": 700,
+        "medicines": 50,
+        "rice": 60,
+        "soap bars": 30
+      },
+      "status": "passed",
+      "durationMs": 1084
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A5",
+      "name": "Covered needs cannot open a new appeal",
+      "expected": "After restoring the blanket need to 12, the appeal shows gap 0 and opening it returns HTTP 409",
+      "actual": {
+        "gapQty": 0,
+        "covered": true,
+        "coveredOpenStatus": 409
+      },
+      "status": "passed",
+      "durationMs": 2110
+    },
+    {
+      "kind": "module",
+      "module": "Rupee appeals",
+      "id": "P6-A6",
+      "name": "Unknown appeal returns 404",
+      "expected": "GET /public/appeals/missing returns HTTP 404",
+      "actual": {
+        "status": 404
+      },
+      "status": "passed",
+      "durationMs": 386
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-01",
+      "name": "Claiming reserves stock atomically",
+      "expected": "Claiming 12 blankets for Shelter A leaves Lajpat Nagar with 8 available and 12 reserved",
+      "actual": {
+        "claimCheckpoint": "Reserved for pickup",
+        "available": 8,
+        "reserved": 12,
+        "pickupWindowHours": 2
+      },
+      "status": "passed",
+      "durationMs": 3346
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-02",
+      "name": "Repeated idempotency key returns the original claim",
+      "expected": "Same request returns HTTP 200, replayed true, and the same claim ID",
+      "actual": {
+        "status": 200,
+        "replayed": true,
+        "claims": 1
+      },
+      "status": "passed",
+      "durationMs": 836
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-03",
+      "name": "Stale suggestion is rejected",
+      "expected": "Claiming the already claimed blanket suggestion again returns HTTP 409",
+      "actual": {
+        "status": 409,
+        "error": "This run is no longer available. Refresh to see the latest suggestions."
+      },
+      "status": "passed",
+      "durationMs": 587
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-04",
+      "name": "Concurrent claims reserve stock once",
+      "expected": "Two simultaneous claims for 6 jackets from Lajpat Nagar return one 201 and one 409",
+      "actual": {
+        "statuses": [
+          201,
+          409
+        ],
+        "lajpatNagarJackets": {
+          "itemName": "jacket",
+          "available": 0,
+          "reserved": 6,
+          "inTransit": 0
+        }
+      },
+      "status": "passed",
+      "durationMs": 2777
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-05",
+      "name": "Claim item must match the shelter need",
+      "expected": "A jacket claim against the rice need returns HTTP 409",
+      "actual": {
+        "status": 409,
+        "error": "The claim item type must match the shelter need."
+      },
+      "status": "passed",
+      "durationMs": 1139
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-06",
+      "name": "Claims can be listed by volunteer",
+      "expected": "Demo Volunteer has the claims made by the demo volunteer account and Volunteer 9 has none",
+      "actual": {
+        "demoVolunteer": 2,
+        "volunteer9": 0
+      },
+      "status": "passed",
+      "durationMs": 763
+    },
+    {
+      "kind": "module",
+      "module": "Atomic claims",
+      "id": "P3-07",
+      "name": "Invalid claim request is rejected",
+      "expected": "A claim without a suggestion returns HTTP 400",
+      "actual": {
+        "status": 400,
+        "error": "Suggestion is required."
+      },
+      "status": "passed",
+      "durationMs": 493
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-01",
+      "name": "Pickup moves reserved stock to in transit and hides the drop code",
+      "expected": "Pickup sets PickedUp, in transit 12, and the code is absent from board and claims",
+      "actual": {
+        "checkpoint": "Picked up",
+        "inTransit": 12,
+        "dropCodeHidden": true
+      },
+      "status": "passed",
+      "durationMs": 2628
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-02",
+      "name": "Checkpoints must happen in order",
+      "expected": "Repeating pickup and delivering before arrival return HTTP 409",
+      "actual": {
+        "repeatedPickup": 409,
+        "earlyDelivery": 409,
+        "errors": [
+          "Cannot confirm pickup while this run is picked up.",
+          "Cannot confirm delivery while this run is picked up."
+        ]
+      },
+      "status": "passed",
+      "durationMs": 1553
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-03",
+      "name": "Trip and arrival advance the checkpoint",
+      "expected": "Start trip gives In transit and mark arrived gives Arrived at shelter",
+      "actual": {
+        "transit": "In transit",
+        "arrived": "Arrived at shelter"
+      },
+      "status": "passed",
+      "durationMs": 1621
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-04",
+      "name": "Wrong and malformed drop codes are rejected",
+      "expected": "A 5-digit code returns 400, and a wrong 6-digit code returns 400 without receiving items",
+      "actual": {
+        "shortCode": 400,
+        "wrongCode": 400,
+        "errors": [
+          "Drop code must be exactly 6 digits.",
+          "That drop code is not correct."
+        ]
+      },
+      "status": "passed",
+      "durationMs": 2141
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-05",
+      "name": "Correct drop code completes delivery",
+      "expected": "Shelter A receives 12 blankets and the claim becomes Received by shelter",
+      "actual": {
+        "checkpoint": "Received by shelter",
+        "received": 12,
+        "color": "green",
+        "repeatedDelivery": 409
+      },
+      "status": "passed",
+      "durationMs": 2219
+    },
+    {
+      "kind": "module",
+      "module": "Checkpoints and drop-code proof",
+      "id": "P4-06",
+      "name": "Unknown claim returns 404",
+      "expected": "Pickup on an unknown claim returns HTTP 404",
+      "actual": {
+        "status": 404,
+        "error": "Claim not found."
+      },
+      "status": "passed",
+      "durationMs": 478
+    },
+    {
+      "kind": "module",
+      "module": "General donated items",
+      "id": "P4-07",
+      "name": "New item types are stocked, needed, and matched",
+      "expected": "Adding 7 medicines at Karol Bagh suggests 4 medicines to Shelter B's medicines need",
+      "actual": {
+        "point": "Karol Bagh",
+        "qty": 4,
+        "itemName": "Medicines"
+      },
+      "status": "passed",
+      "durationMs": 1950
+    },
+    {
+      "kind": "module",
+      "module": "Cancellation, expiry, returns, and aging",
+      "id": "P5-01",
+      "name": "Cancelling a reserved claim releases stock",
+      "expected": "Cancelling the medicines claim returns 4 medicines to Karol Bagh and marks the claim Cancelled",
+      "actual": {
+        "checkpoint": "Cancelled",
+        "medicinesAvailable": 7
+      },
+      "status": "passed",
+      "durationMs": 3062
+    },
+    {
+      "kind": "module",
+      "module": "Cancellation, expiry, returns, and aging",
+      "id": "P5-02",
+      "name": "Lowering a reserved need releases unneeded stock",
+      "expected": "Shelter B jacket need lowered to 5 reduces the reserved claim to deliver 5 and returns 1 jacket to stock",
+      "actual": {
+        "qtyDeliver": 5,
+        "availableBefore": 0,
+        "availableAfter": 1
+      },
+      "status": "passed",
+      "durationMs": 2831
+    },
+    {
+      "kind": "integration",
+      "module": "Need change during delivery",
+      "id": "INT-01",
+      "name": "In-transit need reduction splits delivery and return, then return restores stock",
+      "expected": "Rice claim of 10 in transit, need lowered to 6: deliver 6, return 4; delivery receives 6; return confirmation restores 4 to Lajpat Nagar",
+      "actual": {
+        "instruction": "Deliver 6 kg of rice, return 4 kg of rice to Lajpat Nagar",
+        "briefSourceBefore": "template",
+        "briefSourceAfter": "template",
+        "briefAfter": "Deliver 6 kg of rice, return 4 kg of rice to Lajpat Nagar. Enter the shelter’s drop code on arrival. Current checkpoint: In transit.",
+        "received": 6,
+        "riceAvailableBeforeReturn": 5,
+        "riceAvailableAfterReturn": 9,
+        "belowReceivedStatus": 400,
+        "repeatedReturnStatus": 409
+      },
+      "status": "passed",
+      "durationMs": 13400
+    },
+    {
+      "kind": "module",
+      "module": "Cancellation, expiry, returns, and aging",
+      "id": "P5-03",
+      "name": "Drop code locks after five wrong attempts and can be reissued",
+      "expected": "Five wrong codes lock the soap claim; the shelter issues version 2 and delivery succeeds with the new code",
+      "actual": {
+        "wrongAttemptStatuses": [
+          400,
+          400,
+          400,
+          400,
+          409
+        ],
+        "lockedCorrectCode": 409,
+        "newCodeVersion": 2,
+        "oldCodeAfterReissue": 400,
+        "finalCheckpoint": "Received by shelter"
+      },
+      "status": "passed",
+      "durationMs": 9954
+    },
+    {
+      "kind": "module",
+      "module": "Cancellation, expiry, returns, and aging",
+      "id": "P5-04",
+      "name": "Reserved claim past its pickup deadline expires",
+      "expected": "Moving pickupBy into the past and running the scheduled event expires the claim and releases its stock",
+      "actual": {
+        "manualMaintenance": {
+          "ok": true,
+          "expired": 1,
+          "aged": 0
+        },
+        "expiredBy": "manual scheduled-event invocation",
+        "checkpoint": "Pickup window expired",
+        "pickupAfterExpiry": 409
+      },
+      "status": "passed",
+      "durationMs": 33944
+    },
+    {
+      "kind": "module",
+      "module": "Cancellation, expiry, returns, and aging",
+      "id": "P5-05",
+      "name": "Long-uncovered need turns red and creates one red alert",
+      "expected": "Shelter B jacket need uncovered for 7 hours becomes red, is listed first, and gets one red alert",
+      "actual": {
+        "firstRun": {
+          "ok": true,
+          "expired": 0,
+          "aged": 1
+        },
+        "secondRun": {
+          "ok": true,
+          "expired": 0,
+          "aged": 0
+        },
+        "agingActivityRows": 1,
+        "redAlertRecords": 1,
+        "color": "red",
+        "firstNeed": "need-shelter-b-jacket",
+        "alertReason": "red"
+      },
+      "status": "passed",
+      "durationMs": 24477
+    },
+    {
+      "kind": "module",
+      "module": "Shareable alerts",
+      "id": "P6-S1",
+      "name": "Alerts exist for every seed need with share links",
+      "expected": "Four alerts, red first, each with a public URL and text",
+      "actual": [
+        {
+          "needId": "need-shelter-a-blanket",
+          "color": "red",
+          "source": "template",
+          "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-a-blanket"
+        },
+        {
+          "needId": "need-shelter-a-rice",
+          "color": "amber",
+          "source": "template",
+          "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-a-rice"
+        },
+        {
+          "needId": "need-shelter-b-jacket",
+          "color": "amber",
+          "source": "template",
+          "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-b-jacket"
+        },
+        {
+          "needId": "need-shelter-b-soap bars",
+          "color": "amber",
+          "source": "template",
+          "publicUrl": "https://main.d2djn7fofpnemq.amplifyapp.com/needs/need-shelter-b-soap%20bars"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 836
+    },
+    {
+      "kind": "module",
+      "module": "Shareable alerts",
+      "id": "P6-S2",
+      "name": "Public need page data works for an id containing a space",
+      "expected": "GET /public/needs/need-shelter-b-soap%20bars returns outstanding 6 and its public path",
+      "actual": {
+        "outstanding": 6,
+        "publicPath": "/needs/need-shelter-b-soap%20bars",
+        "source": "template",
+        "nearestPoint": {
+          "pointId": "lajpat-nagar",
+          "name": "Lajpat Nagar",
+          "distanceKm": 5.4,
+          "available": 10
+        }
+      },
+      "status": "passed",
+      "durationMs": 412
+    },
+    {
+      "kind": "module",
+      "module": "Shareable alerts",
+      "id": "P6-S3",
+      "name": "Unknown public need returns 404",
+      "expected": "GET /public/needs/missing returns HTTP 404",
+      "actual": {
+        "status": 404
+      },
+      "status": "passed",
+      "durationMs": 380
+    },
+    {
+      "kind": "module",
+      "module": "Groq copy",
+      "id": "P6-G1",
+      "name": "Alert text is written by Groq",
+      "expected": "Every alert reports source groq",
+      "actual": "sources template,template,template,template",
+      "status": "failed",
+      "durationMs": 491
+    },
+    {
+      "kind": "module",
+      "module": "Groq copy",
+      "id": "P6-G2",
+      "name": "Suggestion run brief is written by Groq",
+      "expected": "Suggestion brief returns source groq and mentions the quantity",
+      "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A.",
+      "status": "failed",
+      "durationMs": 1507
+    },
+    {
+      "kind": "module",
+      "module": "Groq copy",
+      "id": "P6-G3",
+      "name": "Unknown brief targets return 404",
+      "expected": "Unknown suggestion and claim briefs return HTTP 404",
+      "actual": {
+        "suggestion": 404,
+        "claim": 404
+      },
+      "status": "passed",
+      "durationMs": 799
+    },
+    {
+      "kind": "module",
+      "module": "Groq copy",
+      "id": "P6-G4",
+      "name": "Reading generated text leaves stock and claims unchanged",
+      "expected": "Alerts, public pages, appeals, and briefs do not change inventory or claims",
+      "actual": {
+        "stockUnchanged": true,
+        "claims": 0
+      },
+      "status": "passed",
+      "durationMs": 3104
+    },
+    {
+      "kind": "integration",
+      "module": "Hosted web app",
+      "id": "INT-02",
+      "name": "Amplify serves the app and nested public routes",
+      "expected": "/, /needs/..., and /appeals/... return HTTP 200 HTML; /api/health returns phase 6",
+      "actual": {
+        "/": 200,
+        "/needs/need-shelter-a-blanket": 200,
+        "/needs/need-shelter-b-soap%20bars": 200,
+        "/appeals/need-shelter-a-blanket": 200,
+        "/api/health": {
+          "ok": true,
+          "service": "blanket-run",
+          "phase": 6
+        },
+        "hostedBoardMatchesApi": true
+      },
+      "status": "passed",
+      "durationMs": 2380
+    },
+    {
+      "kind": "integration",
+      "module": "Hosted web app",
+      "id": "INT-03",
+      "name": "Hosted bundle contains the map, sharing, appeal, home sections, and volunteer wording",
+      "expected": "JavaScript bundle includes Leaflet, OpenStreetMap attribution, Share alert, Copy link, the home introduction, polaroid photos, the drop-code dialog, the share panel, volunteer wording, and shelter activity",
+      "actual": {
+        "asset": "assets/index-MAm9kran.js",
+        "found": [
+          "leaflet",
+          "OpenStreetMap",
+          "contributors",
+          "Share alert",
+          "Copy link",
+          "Welcome to Donazon",
+          "/polaroids/delivery-doorway.jpg",
+          "Confirm delivery",
+          "Message copied",
+          "Kindness, delivered.",
+          "Create a ",
+          "Account verification code",
+          "coordinator@donazon.demo",
+          "Donazon connects people who give",
+          "Volunteer for this run",
+          "Volunteer for a run",
+          "Cancel my run",
+          "Shelter activity"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 41
+    },
+    {
+      "kind": "integration",
+      "module": "Map",
+      "id": "INT-04",
+      "name": "OpenStreetMap tiles are reachable and map data has coordinates",
+      "expected": "A tile request returns an image, and all points and needs have latitude and longitude",
+      "actual": {
+        "tileStatus": 200,
+        "tileType": "image/png",
+        "locations": 6
+      },
+      "status": "passed",
+      "durationMs": 757
+    },
+    {
+      "kind": "integration",
+      "module": "AWS infrastructure",
+      "id": "INT-05",
+      "name": "DynamoDB tables, EventBridge schedule, and Lambda are active",
+      "expected": "Seven tables are ACTIVE, the schedule runs every minute, and Lambda uses nodejs20.x with the Groq key configured",
+      "actual": {
+        "tables": {
+          "blanket-run-points": "ACTIVE",
+          "blanket-run-needs": "ACTIVE",
+          "blanket-run-activity": "ACTIVE",
+          "blanket-run-distances": "ACTIVE",
+          "blanket-run-claims": "ACTIVE",
+          "blanket-run-alerts": "ACTIVE",
+          "blanket-run-appeals": "ACTIVE"
+        },
+        "schedule": {
+          "state": "ENABLED",
+          "expression": "rate(1 minute)"
+        },
+        "lambda": {
+          "runtime": "nodejs20.x",
+          "state": "Active",
+          "groqKeyConfigured": true,
+          "groqModel": "openai/gpt-oss-20b"
+        }
+      },
+      "status": "passed",
+      "durationMs": 16353
+    },
+    {
+      "kind": "integration",
+      "module": "End-to-end delivery",
+      "id": "INT-06",
+      "name": "Donation to shelter receipt across board, matching, claim, checkpoints, activity, and alerts",
+      "expected": "New stock and need produce a suggestion; claim, pickup, trip, arrival, and drop code mark it received; activity records each step; need turns green",
+      "actual": {
+        "suggestion": "6 from Karol Bagh",
+        "claimBriefSource": "template",
+        "finalCheckpoint": "Received by shelter",
+        "received": 6,
+        "color": "green",
+        "remainingAvailable": 3,
+        "activityActions": [
+          "claim_received",
+          "claim_arrived",
+          "claim_in_transit",
+          "claim_picked_up",
+          "claim_reserved",
+          "need_posted",
+          "stock_added"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 7904
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-01",
+      "name": "Demo accounts sign in with their own roles",
+      "expected": "Coordinator, shelter, and volunteer demo accounts sign in and /auth/me reports the matching role",
+      "actual": {
+        "coordinator": {
+          "name": "Demo Coordinator",
+          "email": "coordinator@donazon.demo",
+          "role": "coordinator"
+        },
+        "shelter": {
+          "name": "Demo Shelter",
+          "email": "shelter@donazon.demo",
+          "role": "shelter"
+        },
+        "volunteer": {
+          "name": "Demo Volunteer",
+          "email": "volunteer@donazon.demo",
+          "role": "volunteer"
+        }
+      },
+      "status": "passed",
+      "durationMs": 1263
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-02",
+      "name": "Protected actions reject requests without sign-in",
+      "expected": "Stock, needs, prices, appeals, claims, checkpoints, and drop codes return HTTP 401 without a token",
+      "actual": {
+        "POST /points/karol-bagh/stock": 401,
+        "PUT /prices/blanket": 401,
+        "POST /needs": 401,
+        "PATCH /needs/need-shelter-a-blanket": 401,
+        "POST /appeals/need-shelter-a-blanket": 401,
+        "GET /shelter/drop-codes": 401,
+        "POST /claims": 401,
+        "POST /claims/missing/pickup": 401,
+        "POST /claims/missing/deliver": 401,
+        "POST /claims/missing/drop-code": 401,
+        "POST /claims/missing/return": 401
+      },
+      "status": "passed",
+      "durationMs": 4322
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-03",
+      "name": "Signed-in accounts cannot use another role's actions",
+      "expected": "Wrong-role requests return HTTP 403 and leave stock unchanged",
+      "actual": {
+        "POST /points/karol-bagh/stock as volunteer": 403,
+        "PUT /prices/blanket as volunteer": 403,
+        "POST /needs as volunteer": 403,
+        "PATCH /needs/need-shelter-a-blanket as volunteer": 403,
+        "GET /shelter/drop-codes as volunteer": 403,
+        "GET /activity as volunteer": 403,
+        "POST /claims/missing/drop-code as volunteer": 403,
+        "POST /claims/missing/return as volunteer": 403,
+        "POST /claims as coordinator": 403,
+        "POST /claims/missing/transit as coordinator": 403,
+        "POST /claims/missing/deliver as shelter": 403
+      },
+      "status": "passed",
+      "durationMs": 6946
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-04",
+      "name": "Public pages and the shared board stay open without sign-in",
+      "expected": "Board, alerts, suggestions, claims, prices, and public need and appeal pages return HTTP 200 without a token",
+      "actual": {
+        "/health": 200,
+        "/board": 200,
+        "/alerts": 200,
+        "/suggestions": 200,
+        "/claims": 200,
+        "/prices": 200,
+        "/public/needs/need-shelter-a-blanket": 200,
+        "/public/appeals/need-shelter-a-blanket": 200
+      },
+      "status": "passed",
+      "durationMs": 3349
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-06",
+      "name": "Activity is available to signed-in coordinator and shelter accounts",
+      "expected": "GET /activity returns 401 without sign-in, 403 for a volunteer account, and 200 for coordinator and shelter accounts",
+      "actual": {
+        "anonymous": 401,
+        "coordinator": 200,
+        "volunteer": 403,
+        "shelter": 200
+      },
+      "status": "passed",
+      "durationMs": 1963
+    },
+    {
+      "kind": "module",
+      "module": "Role accounts",
+      "id": "AUTH-05",
+      "name": "Cognito user pool sends verification codes by email and keeps roles fixed",
+      "expected": "Pool uses email sign-in and Cognito email delivery, and custom:role cannot be changed after signup",
+      "actual": {
+        "pool": "donazon-users",
+        "emailDelivery": "COGNITO_DEFAULT",
+        "roleMutable": false,
+        "demo": [
+          {
+            "email": "coordinator@donazon.demo",
+            "status": "CONFIRMED",
+            "role": "coordinator"
+          },
+          {
+            "email": "shelter@donazon.demo",
+            "status": "CONFIRMED",
+            "role": "shelter"
+          },
+          {
+            "email": "volunteer@donazon.demo",
+            "status": "CONFIRMED",
+            "role": "volunteer"
+          }
+        ],
+        "corsAllowHeaders": "authorization,content-type"
+      },
+      "status": "passed",
+      "durationMs": 4971
+    },
+    {
+      "kind": "integration",
+      "module": "Seed reset",
+      "id": "INT-07",
+      "name": "Seed data is restored after testing",
+      "expected": "Seed quantities restored, no claims, default prices",
+      "actual": {
+        "seed": "{\"seeded\":true,\"tables\":{\"points\":\"blanket-run-points\",\"needs\":\"blanket-run-needs\",\"activity\":\"blanket-run-activity\",\"claims\":\"blanket-run-claims\",\"alerts\":\"blanket-run-alerts\",\"appeals\":\"blanket-run-appeals\"},\"reset\":true}",
+        "needs": 4,
+        "claims": 0,
+        "blanketPrice": 400
+      },
+      "status": "passed",
+      "durationMs": 1349
+    }
+  ]
+}

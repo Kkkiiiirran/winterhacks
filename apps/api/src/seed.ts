@@ -30,6 +30,8 @@ async function main() {
     await clearTable(names.needs, "needId");
     await clearTable(names.activity, "activityId");
     await clearTable(names.claims, "claimId");
+    await clearTable(names.alerts, "alertId");
+    await clearTable(names.appeals, "appealId");
   }
   const result = await seed(false);
   console.log(JSON.stringify({ ...result, tables: names, reset }));

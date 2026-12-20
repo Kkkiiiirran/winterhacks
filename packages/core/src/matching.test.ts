@@ -89,7 +89,7 @@ describe("phase 2 matching", () => {
     expect(result.suggestions.find((item) => item.itemType === "rice")?.reason).toContain("Pick up 10 kg of rice");
     expect(result.uncovered).toEqual([]);
     expect(result.suggestions[0].reason).toBe(
-      "Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar, 4.3 km by road from the shelter. This suggestion does not reserve stock.",
+      "Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar, 4.3 km by road from the shelter.",
     );
     expect(result.suggestions[0].urgent).toBe(true);
     expect(result.suggestions[1].urgent).toBe(false);

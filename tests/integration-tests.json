@@ -1,0 +1,523 @@
+{
+  "project": "Donazon",
+  "description": "Integration tests across modules on the deployed API, hosted Amplify app, and AWS resources. Each run restored the seed data at the end.",
+  "generatedAt": "2026-12-20T17:50:23.625470+00:00",
+  "environment": {
+    "api": "https://cqlc4odbeb.execute-api.us-east-1.amazonaws.com",
+    "site": "https://main.d2djn7fofpnemq.amplifyapp.com",
+    "command": "node tests/run-integration.mjs",
+    "region": "us-east-1"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "finishedAt": "2026-12-20T15:32:18.711Z",
+      "total": 52,
+      "passed": 48,
+      "failed": 4,
+      "failedChecks": [
+        {
+          "id": "P1-08",
+          "name": "CORS preflight allows browser requests",
+          "actual": "methods "
+        },
+        {
+          "id": "P2-05",
+          "name": "Uncovered quantity is reported when stock is insufficient",
+          "actual": "allocated 28"
+        },
+        {
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+        },
+        {
+          "id": "INT-03",
+          "name": "Hosted bundle contains the map, sharing, appeal, and Groq labels",
+          "actual": "missing OpenStreetMap contributors"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "finishedAt": "2026-12-20T15:37:49.415Z",
+      "total": 52,
+      "passed": 50,
+      "failed": 2,
+      "failedChecks": [
+        {
+          "id": "P5-04",
+          "name": "Reserved claim past its pickup deadline expires",
+          "actual": "maintenance {\"ok\":true,\"expired\":0,\"aged\":0}"
+        },
+        {
+          "id": "P5-05",
+          "name": "Long-uncovered need turns red and creates one red alert",
+          "actual": "aged 0, 0"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "finishedAt": "2026-12-20T15:42:00.350Z",
+      "total": 52,
+      "passed": 50,
+      "failed": 2,
+      "failedChecks": [
+        {
+          "id": "P6-G1",
+          "name": "Alert text is written by Groq",
+          "actual": "sources template,template,template,template"
+        },
+        {
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "finishedAt": "2026-12-20T16:25:05.653Z",
+      "total": 52,
+      "passed": 50,
+      "failed": 2,
+      "failedChecks": [
+        {
+          "id": "P6-G1",
+          "name": "Alert text is written by Groq",
+          "actual": "sources template,template,template,template"
+        },
+        {
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+        }
+      ],
+      "note": "Run after the Donazon wireframe redesign was deployed to Amplify. INT-03 now checks for the Donazon welcome page, polaroid illustrations, drop-code dialog, and share panel instead of the earlier phase label."
+    },
+    {
+      "run": 5,
+      "finishedAt": "2026-12-20T17:09:15.468Z",
+      "total": 57,
+      "passed": 55,
+      "failed": 2,
+      "failedChecks": [
+        {
+          "id": "P6-G1",
+          "name": "Alert text is written by Groq",
+          "actual": "sources template,template,template,template"
+        },
+        {
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A. This suggestion does not reserve stock."
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "finishedAt": "2026-12-20T17:48:58.451Z",
+      "total": 58,
+      "passed": 56,
+      "failed": 2,
+      "failedChecks": [
+        {
+          "id": "P6-G1",
+          "name": "Alert text is written by Groq",
+          "actual": "sources template,template,template,template"
+        },
+        {
+          "id": "P6-G2",
+          "name": "Suggestion run brief is written by Groq",
+          "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "integrationTests": [
+    {
+      "id": "INT-01",
+      "module": "Need change during delivery",
+      "name": "In-transit need reduction splits delivery and return, then return restores stock",
+      "expected": "Rice claim of 10 in transit, need lowered to 6: deliver 6, return 4; delivery receives 6; return confirmation restores 4 to Lajpat Nagar",
+      "actual": {
+        "instruction": "Deliver 6 kg of rice, return 4 kg of rice to Lajpat Nagar",
+        "briefSourceBefore": "template",
+        "briefSourceAfter": "template",
+        "briefAfter": "Deliver 6 kg of rice, return 4 kg of rice to Lajpat Nagar. Enter the shelter’s drop code on arrival. Current checkpoint: In transit.",
+        "received": 6,
+        "riceAvailableBeforeReturn": 5,
+        "riceAvailableAfterReturn": 9,
+        "belowReceivedStatus": 400,
+        "repeatedReturnStatus": 409
+      },
+      "status": "passed",
+      "durationMs": 11647,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-02",
+      "module": "Hosted web app",
+      "name": "Amplify serves the app and nested public routes",
+      "expected": "/, /needs/..., and /appeals/... return HTTP 200 HTML; /api/health returns phase 6",
+      "actual": {
+        "/": 200,
+        "/needs/need-shelter-a-blanket": 200,
+        "/needs/need-shelter-b-soap%20bars": 200,
+        "/appeals/need-shelter-a-blanket": 200,
+        "/api/health": {
+          "ok": true,
+          "service": "blanket-run",
+          "phase": 6
+        },
+        "hostedBoardMatchesApi": true
+      },
+      "status": "passed",
+      "durationMs": 1537,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-03",
+      "module": "Hosted web app",
+      "name": "Hosted bundle contains the map, sharing, appeal, home sections, and volunteer wording",
+      "expected": "JavaScript bundle includes Leaflet, OpenStreetMap attribution, Share alert, Copy link, the home introduction, polaroid photos, the drop-code dialog, the share panel, volunteer wording, and shelter activity",
+      "actual": {
+        "asset": "assets/index-BuxzobFU.js",
+        "found": [
+          "leaflet",
+          "OpenStreetMap",
+          "contributors",
+          "Share alert",
+          "Copy link",
+          "Welcome to Donazon",
+          "/polaroids/delivery-doorway.jpg",
+          "Confirm delivery",
+          "Message copied",
+          "Kindness, delivered.",
+          "Create a ",
+          "Account verification code",
+          "coordinator@donazon.demo",
+          "Donazon connects people who give",
+          "Volunteer for this run",
+          "Volunteer for a run",
+          "Cancel my run",
+          "Shelter activity"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 46,
+      "history": [
+        {
+          "run": 1,
+          "status": "failed",
+          "actual": "missing OpenStreetMap contributors"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-04",
+      "module": "Map",
+      "name": "OpenStreetMap tiles are reachable and map data has coordinates",
+      "expected": "A tile request returns an image, and all points and needs have latitude and longitude",
+      "actual": {
+        "tileStatus": 200,
+        "tileType": "image/png",
+        "locations": 6
+      },
+      "status": "passed",
+      "durationMs": 537,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-05",
+      "module": "AWS infrastructure",
+      "name": "DynamoDB tables, EventBridge schedule, and Lambda are active",
+      "expected": "Seven tables are ACTIVE, the schedule runs every minute, and Lambda uses nodejs20.x with the Groq key configured",
+      "actual": {
+        "tables": {
+          "blanket-run-points": "ACTIVE",
+          "blanket-run-needs": "ACTIVE",
+          "blanket-run-activity": "ACTIVE",
+          "blanket-run-distances": "ACTIVE",
+          "blanket-run-claims": "ACTIVE",
+          "blanket-run-alerts": "ACTIVE",
+          "blanket-run-appeals": "ACTIVE"
+        },
+        "schedule": {
+          "state": "ENABLED",
+          "expression": "rate(1 minute)"
+        },
+        "lambda": {
+          "runtime": "nodejs20.x",
+          "state": "Active",
+          "groqKeyConfigured": true,
+          "groqModel": "openai/gpt-oss-20b"
+        }
+      },
+      "status": "passed",
+      "durationMs": 16636,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-06",
+      "module": "End-to-end delivery",
+      "name": "Donation to shelter receipt across board, matching, claim, checkpoints, activity, and alerts",
+      "expected": "New stock and need produce a suggestion; claim, pickup, trip, arrival, and drop code mark it received; activity records each step; need turns green",
+      "actual": {
+        "suggestion": "6 from Karol Bagh",
+        "claimBriefSource": "template",
+        "finalCheckpoint": "Received by shelter",
+        "received": 6,
+        "color": "green",
+        "remainingAvailable": 3,
+        "activityActions": [
+          "claim_received",
+          "claim_arrived",
+          "claim_in_transit",
+          "claim_picked_up",
+          "claim_reserved",
+          "need_posted",
+          "stock_added"
+        ]
+      },
+      "status": "passed",
+      "durationMs": 6714,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "INT-07",
+      "module": "Seed reset",
+      "name": "Seed data is restored after testing",
+      "expected": "Seed quantities restored, no claims, default prices",
+      "actual": {
+        "seed": "{\"seeded\":true,\"tables\":{\"points\":\"blanket-run-points\",\"needs\":\"blanket-run-needs\",\"activity\":\"blanket-run-activity\",\"claims\":\"blanket-run-claims\",\"alerts\":\"blanket-run-alerts\",\"appeals\":\"blanket-run-appeals\"},\"reset\":true}",
+        "needs": 4,
+        "claims": 0,
+        "blanketPrice": 400
+      },
+      "status": "passed",
+      "durationMs": 1171,
+      "history": [
+        {
+          "run": 1,
+          "status": "passed"
+        },
+        {
+          "run": 2,
+          "status": "passed"
+        },
+        {
+          "run": 3,
+          "status": "passed"
+        },
+        {
+          "run": 4,
+          "status": "passed"
+        },
+        {
+          "run": 5,
+          "status": "passed"
+        },
+        {
+          "run": 6,
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "area": "Groq copy",
+      "observation": "Groq returned HTTP 429: “Rate limit reached for model `openai/gpt-oss-20b` ... on requests per day (RPD): Limit 100, Used 100”. After that, alerts and run briefs used template text and reported source template."
+    },
+    {
+      "area": "Groq copy",
+      "observation": "Before the limit was reached, generated alert text included “We need 10 bags”, while rice is measured in kilograms, and “urgently needs 8 amber jackets” for a routine amber need."
+    },
+    {
+      "area": "Groq copy",
+      "observation": "In run 2, a Groq claim brief said “Deliver 6 kg of rice to Shelter A at Lajpat Nagar.” Lajpat Nagar is the collection point, so the destination wording is confusing."
+    },
+    {
+      "area": "Run-brief template",
+      "observation": "The suggestion brief template says “4.3 km by road from Shelter A”, repeating the shelter name as the origin of the distance."
+    },
+    {
+      "area": "Scheduled maintenance",
+      "observation": "In run 2, the manual scheduled-event invocation returned expired 0 and aged 0. The EventBridge rule runs every minute and can process expiry or aging before the manual invocation. Run 3 checked the resulting claim and need state and passed."
+    },
+    {
+      "area": "Donazon wireframe redesign",
+      "observation": "Run 4 passed 50 of 52 checks. The two failures were P6-G1 and P6-G2, because Groq returned HTTP 429 and the app used template text. All seven integration tests passed. Seed data was restored after the run and again after the browser flow checks."
+    }
+  ],
+  "latestRun": {
+    "command": "node tests/run-integration.mjs",
+    "total": 58,
+    "passed": 56,
+    "failed": 2,
+    "failedChecks": [
+      {
+        "id": "P6-G1",
+        "name": "Alert text is written by Groq",
+        "actual": "sources template,template,template,template"
+      },
+      {
+        "id": "P6-G2",
+        "name": "Suggestion run brief is written by Groq",
+        "actual": "source template: Urgent blanket need at Shelter A. Pick up 12 blankets at Lajpat Nagar and deliver to Shelter A, 4.3 km by road from Shelter A."
+      }
+    ]
+  }
+}

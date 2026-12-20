@@ -305,7 +305,7 @@ export function buildSuggestions(
           distanceSource: distance.distanceSource,
           urgent: need.urgent,
           color: need.color ?? needColor(need),
-          reason: `${opening} Pick up ${plural(need.itemType, allocation.qty, need.itemName)} at ${point.name}, ${distancePhrase(distance.distanceKm, distance.distanceSource)}. This suggestion does not reserve stock.`,
+          reason: `${opening} Pick up ${plural(need.itemType, allocation.qty, need.itemName)} at ${point.name}, ${distancePhrase(distance.distanceKm, distance.distanceSource)}.`,
         });
       }
     }

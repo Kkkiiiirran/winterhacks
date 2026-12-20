@@ -4,6 +4,8 @@ export * from "./items";
 export * from "./errors";
 export * from "./checkpoints";
 export * from "./reconcile";
+export * from "./appeals";
+export * from "./copy";
 
 import { ValidationError } from "./errors";
 import {

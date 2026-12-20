@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of a volunteer giving a bag of rice and groceries to a family">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1e6"/>
+      <stop offset="1" stop-color="#fbe4f1"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8d9a0"/>
+      <stop offset="1" stop-color="#e9b872"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect x="390" y="60" width="160" height="140" rx="12" fill="#fffaf4" stroke="#f0d6c2" stroke-width="6"/>
+  <path d="M470 60v140M390 130h160" stroke="#f0d6c2" stroke-width="6"/>
+  <circle cx="430" cy="100" r="18" fill="#ffe08a"/>
+  <path d="M0 500h600v100H0z" fill="#f3d9c8"/>
+  <path d="M0 500h600" stroke="#e6c3ae" stroke-width="6"/>
+
+  <!-- family: parent and child -->
+  <g>
+    <path d="M70 600c0-150 30-240 95-240s95 90 95 240z" fill="#e94f8a"/>
+    <path d="M96 410c26 22 72 22 98 0l-8-30H104z" fill="#fbd0e0"/>
+    <circle cx="165" cy="282" r="56" fill="#b97a55"/>
+    <path d="M109 280c0-44 24-70 56-70s56 26 56 70c-10-16-22-24-34-26-20 14-50 16-68 6-4 6-8 12-10 20z" fill="#2e2230"/>
+    <circle cx="214" cy="236" r="20" fill="#2e2230"/>
+    <circle cx="146" cy="290" r="4.5" fill="#241a26"/>
+    <circle cx="184" cy="290" r="4.5" fill="#241a26"/>
+    <path d="M150 312c8 9 22 9 30 0" stroke="#722d3a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="165" cy="270" r="4" fill="#e94f8a"/>
+    <path d="M236 520c-20-10-26-30-20-50" stroke="#e94f8a" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <circle cx="214" cy="468" r="15" fill="#b97a55"/>
+  </g>
+  <g>
+    <path d="M30 600c0-80 18-130 52-130s52 50 52 130z" fill="#6aa8e6"/>
+    <circle cx="82" cy="430" r="36" fill="#b97a55"/>
+    <path d="M46 426c0-28 16-44 36-44s36 16 36 44c-10-12-22-16-38-14-12 6-24 8-34 14z" fill="#2e2230"/>
+    <circle cx="70" cy="434" r="3.5" fill="#241a26"/>
+    <circle cx="94" cy="434" r="3.5" fill="#241a26"/>
+    <path d="M72 448c6 6 14 6 20 0" stroke="#722d3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M118 520c16-6 26-16 30-30" stroke="#6aa8e6" stroke-width="20" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- volunteer -->
+  <g>
+    <path d="M390 600c0-150 28-240 90-240s90 90 90 240z" fill="#8b74c9"/>
+    <circle cx="480" cy="284" r="54" fill="#8d5a3c"/>
+    <path d="M426 282c0-42 24-68 54-68s54 26 54 68c-14-18-30-26-54-26-22 0-40 10-54 26z" fill="#1f1724"/>
+    <circle cx="462" cy="292" r="4.5" fill="#1a121c"/>
+    <circle cx="498" cy="292" r="4.5" fill="#1a121c"/>
+    <path d="M466 312c8 8 20 8 28 0" stroke="#5e2632" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M410 430c-30 20-70 20-110 10" stroke="#8b74c9" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <path d="M462 380h36l8 50h-52z" fill="#ffffff" opacity="0.9"/>
+    <path d="M480 396c-5-8-16-5-14 3 1 6 9 10 14 14 5-4 13-8 14-14 2-8-9-11-14-3z" fill="#e94f8a"/>
+  </g>
+
+  <!-- grocery bag -->
+  <g>
+    <path d="M214 420h190l-14 180H228z" fill="url(#bag)"/>
+    <path d="M214 420h190l-6 24H220z" fill="#d9a25c"/>
+    <path d="M262 420c0-34 18-54 47-54s47 20 47 54" stroke="#b9803f" stroke-width="10" fill="none"/>
+    <circle cx="309" cy="510" r="40" fill="#ffffff" opacity="0.85"/>
+    <g fill="#efe4cf" stroke="#c8b28e" stroke-width="2">
+      <ellipse cx="296" cy="500" rx="5" ry="10" transform="rotate(-20 296 500)"/>
+      <ellipse cx="312" cy="496" rx="5" ry="10" transform="rotate(15 312 496)"/>
+      <ellipse cx="304" cy="518" rx="5" ry="10" transform="rotate(-5 304 518)"/>
+      <ellipse cx="322" cy="516" rx="5" ry="10" transform="rotate(30 322 516)"/>
+      <ellipse cx="290" cy="520" rx="5" ry="10" transform="rotate(-35 290 520)"/>
+    </g>
+    <path d="M236 380c-10-30 6-52 26-46 8-18 34-18 40 0 20-4 32 16 22 34z" fill="#7cc28a"/>
+    <path d="M330 372l8-40 30 6-8 40z" fill="#f48fb1"/>
+    <circle cx="372" cy="396" r="18" fill="#f26b5b"/>
+    <path d="M370 380c2-8 8-10 12-6" stroke="#5ea36b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#e94f8a">
+    <path d="M300 170c-8-13-28-8-24 7 2 11 16 16 24 26 8-10 22-15 24-26 4-15-16-20-24-7z"/>
+  </g>
+  <path d="M120 150l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f6c453"/>
+  <path d="M560 420l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f6c453"/>
+</svg>

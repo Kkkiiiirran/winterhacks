@@ -1,6 +1,7 @@
 import http from "node:http";
 import { ConflictError, NotFoundError, ValidationError } from "@blanket-run/core";
 import { route } from "./handler";
+import { AuthError } from "./auth";
 
 const port = Number(process.env.PORT || 3001);
 
@@ -27,7 +28,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const query = Object.fromEntries(url.searchParams.entries());
-    const result = await route(method, url.pathname, body, query);
+    const result = await route(method, url.pathname, body, query, req.headers as Record<string, string | undefined>);
     const status = typeof result === "object" && result && "statusCode" in result ? result.statusCode || 200 : 200;
     const headers =
       typeof result === "object" && result && "headers" in result && result.headers
@@ -40,7 +41,8 @@ const server = http.createServer(async (req, res) => {
     if (
       error instanceof ValidationError ||
       error instanceof ConflictError ||
-      error instanceof NotFoundError
+      error instanceof NotFoundError ||
+      error instanceof AuthError
     ) {
       res.writeHead(error.status, {
         "Content-Type": "application/json",

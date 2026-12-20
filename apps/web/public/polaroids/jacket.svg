@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of a volunteer helping a child put on a warm jacket">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6efff"/>
+      <stop offset="1" stop-color="#f3e9ff"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b8ff0"/>
+      <stop offset="1" stop-color="#5b5fd1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="280" r="230" fill="#ffffff" opacity="0.45"/>
+  <path d="M0 520c120-40 220 10 320-10s180-40 280 0v90H0z" fill="#dfe7fb"/>
+  <g fill="#ffffff" opacity="0.95">
+    <circle cx="80" cy="90" r="5"/><circle cx="150" cy="160" r="4"/><circle cx="520" cy="110" r="5"/><circle cx="470" cy="190" r="3.5"/>
+    <circle cx="240" cy="60" r="3.5"/><circle cx="560" cy="300" r="4"/><circle cx="50" cy="330" r="4"/>
+  </g>
+  <g stroke="#b9c7ef" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <path d="M80 80v20M70 90h20M73 83l14 14M87 83l-14 14"/>
+    <path d="M520 100v20M510 110h20M513 103l14 14M527 103l-14 14"/>
+  </g>
+
+  <!-- volunteer kneeling -->
+  <g>
+    <path d="M410 600c-10-120 20-210 90-210 60 0 90 80 90 210z" fill="#8b74c9"/>
+    <path d="M520 600l-10-90 70 10 10 80z" fill="#4c3d78"/>
+    <circle cx="480" cy="300" r="52" fill="#a86f4c"/>
+    <path d="M428 296c0-42 22-66 52-66s52 24 52 66c-14-20-34-28-58-26-16 6-32 12-46 26z" fill="#2c2133"/>
+    <path d="M428 290c-4 24-2 46 6 60 4-22 4-40 8-54z" fill="#2c2133"/>
+    <circle cx="462" cy="306" r="4.5" fill="#241a28"/>
+    <circle cx="496" cy="306" r="4.5" fill="#241a28"/>
+    <path d="M466 326c8 8 18 8 26 0" stroke="#6e2f3b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M430 410c-40 20-80 20-120 0" stroke="#8b74c9" stroke-width="36" fill="none" stroke-linecap="round"/>
+    <circle cx="306" cy="410" r="17" fill="#a86f4c"/>
+  </g>
+
+  <!-- child -->
+  <g>
+    <path d="M120 600v-40h120v40z" fill="#3d4a7a"/>
+    <path d="M130 600v-30" stroke="#2d3963" stroke-width="4"/>
+    <path d="M92 600c0-150 20-240 88-240s88 90 88 240z" fill="url(#jacket)"/>
+    <path d="M110 430c-22 20-30 60-26 110h36c-4-50 2-80 14-96z" fill="#6a7be6"/>
+    <path d="M250 430c22 20 30 60 26 110h-36c4-50-2-80-14-96z" fill="#6a7be6"/>
+    <path d="M180 370v230" stroke="#e8ecff" stroke-width="5"/>
+    <circle cx="180" cy="452" r="7" fill="#f6c453"/>
+    <path d="M150 372l30 40 30-40-12-20h-36z" fill="#f48fb1"/>
+    <circle cx="180" cy="292" r="56" fill="#c98b66"/>
+    <circle cx="162" cy="300" r="4.5" fill="#2a1f2e"/>
+    <circle cx="198" cy="300" r="4.5" fill="#2a1f2e"/>
+    <path d="M162 322c10 12 26 12 36 0" stroke="#7a3240" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="150" cy="314" r="9" fill="#f2a3b4" opacity="0.55"/>
+    <circle cx="210" cy="314" r="9" fill="#f2a3b4" opacity="0.55"/>
+    <path d="M122 286c0-46 26-74 58-74s58 28 58 74c-12-6-24-10-36-12h-44c-12 2-24 6-36 12z" fill="#e94f8a"/>
+    <path d="M124 284h112" stroke="#c9386f" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="180" cy="204" r="18" fill="#ffffff" stroke="#f7c7da" stroke-width="3"/>
+    <rect x="84" y="540" width="36" height="24" rx="8" fill="#2f3a66"/>
+    <rect x="240" y="540" width="36" height="24" rx="8" fill="#2f3a66"/>
+  </g>
+
+  <!-- scarf -->
+  <path d="M146 360c24 14 46 14 68 0v24c-22 12-46 12-68 0z" fill="#f6c453"/>
+  <path d="M204 372l14 50 16-6-14-48z" fill="#f6c453"/>
+
+  <g fill="#e94f8a">
+    <path d="M372 170c-7-12-26-7-22 7 2 10 15 15 22 24 7-9 20-14 22-24 4-14-15-19-22-7z"/>
+  </g>
+  <path d="M60 440l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f6c453"/>
+</svg>

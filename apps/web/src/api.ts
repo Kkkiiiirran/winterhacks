@@ -7,8 +7,39 @@ import type {
   Suggestion,
   UncoveredNeed,
 } from "@blanket-run/core";
+import { currentAccessToken } from "./auth";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") || "/api";
+
+export interface Alert {
+  alertId: string;
+  needId: string;
+  reason: "posted" | "red";
+  createdAt: string;
+  shelterName: string;
+  area: string;
+  itemType: string;
+  itemName: string;
+  outstanding: number;
+  color: "red" | "amber" | "green";
+  urgent: boolean;
+  uncoveredHours: number;
+  nearestPoint: { pointId: string; name: string; distanceKm: number; available: number } | null;
+  gapQty: number;
+  publicPath: string;
+  publicUrl: string;
+  text: string;
+  source: "groq" | "template";
+}
+
+export interface NeedGap {
+  needId: string;
+  gapQty: number;
+  unitPrice: number;
+  amountInr: number;
+  appealOpened: boolean;
+  appealPath: string;
+}
 
 export interface Board {
   points: CollectionPoint[];
@@ -17,6 +48,97 @@ export interface Board {
   uncovered: UncoveredNeed[];
   claims: Claim[];
   generatedAt: string;
+  gaps?: NeedGap[];
+  alerts?: Alert[];
+}
+
+export interface PublicNeed {
+  needId: string;
+  shelterId: string;
+  shelterName: string;
+  area: string;
+  itemType: string;
+  itemName: string;
+  required: number;
+  received: number;
+  reserved: number;
+  outstanding: number;
+  urgent: boolean;
+  color: "red" | "amber" | "green";
+  uncoveredHours: number;
+}
+
+export interface PublicNeedResponse {
+  need: PublicNeed;
+  alert: Alert;
+  otherNeeds: PublicNeed[];
+  gapQty: number;
+  appealPath: string;
+}
+
+export interface Appeal {
+  needId: string;
+  shelterName: string;
+  area: string;
+  itemType: string;
+  itemName: string;
+  gapQty: number;
+  unitPrice: number;
+  amountInr: number;
+  covered: boolean;
+  publicPath: string;
+  publicUrl: string;
+  needPath: string;
+  summary: string;
+  opened: boolean;
+}
+
+export interface UnitPrice {
+  itemType: string;
+  itemName: string;
+  unitPrice: number;
+  source: "default" | "edited";
+  defaultUnitPrice: number;
+}
+
+export interface Brief {
+  text: string;
+  source: "groq" | "template";
+  facts: Record<string, unknown>;
+}
+
+export function fetchPublicNeed(needId: string) {
+  return request<PublicNeedResponse>(`/public/needs/${encodeURIComponent(needId)}`);
+}
+
+export function fetchPublicAppeal(needId: string) {
+  return request<{ appeal: Appeal; need: PublicNeed }>(`/public/appeals/${encodeURIComponent(needId)}`);
+}
+
+export function openAppeal(needId: string) {
+  return request<Appeal>(`/appeals/${encodeURIComponent(needId)}`, {
+    method: "POST",
+    body: JSON.stringify({}),
+  });
+}
+
+export function fetchPrices() {
+  return request<{ prices: UnitPrice[] }>("/prices");
+}
+
+export function updatePrice(itemType: string, unitPrice: number) {
+  return request<{ itemType: string; unitPrice: number }>(`/prices/${encodeURIComponent(itemType)}`, {
+    method: "PUT",
+    body: JSON.stringify({ unitPrice }),
+  });
+}
+
+export function fetchClaimBrief(claimId: string) {
+  return request<Brief>(`/claims/${encodeURIComponent(claimId)}/brief`);
+}
+
+export function fetchSuggestionBrief(suggestionId: string) {
+  return request<Brief>(`/suggestions/${encodeURIComponent(suggestionId)}/brief`);
 }
 
 export class ApiError extends Error {
@@ -29,10 +151,12 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = await currentAccessToken();
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(init?.headers || {}),
     },
   });

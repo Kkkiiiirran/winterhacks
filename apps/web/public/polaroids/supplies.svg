@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of a volunteer handing a box of essential supplies to a parent at a shelter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde8f2"/>
+      <stop offset="1" stop-color="#e9e4ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5aa8"/>
+      <stop offset="1" stop-color="#f0a6c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+
+  <!-- shelter doorway -->
+  <path d="M300 40h290v560H300z" fill="#f6effc"/>
+  <path d="M330 110h230v490H330z" fill="url(#sky)"/>
+  <path d="M320 110L445 30l135 80" fill="#b59be6"/>
+  <circle cx="520" cy="170" r="18" fill="#fff3c4" opacity="0.9"/>
+  <g fill="#fff3c4">
+    <circle cx="380" cy="150" r="2.5"/><circle cx="410" cy="200" r="2"/><circle cx="500" cy="240" r="2.5"/>
+  </g>
+  <path d="M330 600v-490h-18v490zM560 110h18v490h-18z" fill="#d9c8f2"/>
+  <rect x="0" y="540" width="600" height="60" fill="#eadff6"/>
+
+  <!-- recipient at the door -->
+  <g>
+    <path d="M380 600c0-150 26-236 84-236s84 86 84 236z" fill="#4fb3a5"/>
+    <path d="M404 386c20 18 68 18 88 0l-10-28h-68z" fill="#f7c7da"/>
+    <circle cx="464" cy="292" r="52" fill="#a0684a"/>
+    <path d="M410 296c0-44 24-72 54-72s54 28 54 72c0 30-4 60-10 84-4-30-4-60-8-80-20 10-50 8-70-4-6 20-8 50-10 84-6-24-10-54-10-84z" fill="#2a1f2c"/>
+    <circle cx="448" cy="300" r="4.5" fill="#1c141f"/>
+    <circle cx="482" cy="300" r="4.5" fill="#1c141f"/>
+    <path d="M450 320c8 9 22 9 30 0" stroke="#692a36" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="464" cy="280" r="4" fill="#e94f8a"/>
+    <path d="M400 450c-20 10-40 6-56-6" stroke="#4fb3a5" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <circle cx="344" cy="444" r="15" fill="#a0684a"/>
+  </g>
+
+  <!-- volunteer -->
+  <g>
+    <path d="M40 600c0-150 28-240 90-240s90 90 90 240z" fill="#f48fb1"/>
+    <circle cx="130" cy="284" r="54" fill="#d49a72"/>
+    <path d="M76 282c0-42 24-68 54-68s54 26 54 68c-12-22-30-30-54-30-24 0-42 10-54 30z" fill="#5a3a26"/>
+    <path d="M184 250c20 6 26 30 18 50-4-20-10-34-22-42z" fill="#5a3a26"/>
+    <circle cx="112" cy="292" r="4.5" fill="#2a1f22"/>
+    <circle cx="148" cy="292" r="4.5" fill="#2a1f22"/>
+    <path d="M114 312c8 8 20 8 28 0" stroke="#7a3440" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M200 430c30 20 60 22 90 12" stroke="#f48fb1" stroke-width="32" fill="none" stroke-linecap="round"/>
+    <circle cx="292" cy="444" r="15" fill="#d49a72"/>
+  </g>
+
+  <!-- supply box -->
+  <g>
+    <path d="M206 430h150v130H206z" fill="#b48be0"/>
+    <path d="M196 412h170v28H196z" fill="#9b7be0"/>
+    <path d="M268 412h26v148h-26z" fill="#f7c7da"/>
+    <path d="M281 470c-7-12-26-7-22 7 2 10 15 15 22 24 7-9 20-14 22-24 4-14-15-19-22-7z" fill="#e94f8a"/>
+    <rect x="214" y="360" width="40" height="52" rx="8" fill="#ffffff" stroke="#d9c8f2" stroke-width="3"/>
+    <rect x="222" y="352" width="24" height="12" rx="4" fill="#7b8ff0"/>
+    <rect x="316" y="366" width="34" height="46" rx="6" fill="#ffffff" stroke="#d9c8f2" stroke-width="3"/>
+    <path d="M333 376v26M320 389h26" stroke="#e94f8a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="262" y="372" width="44" height="40" rx="10" fill="#cfe9ff" stroke="#a9cff2" stroke-width="3"/>
+  </g>
+
+  <path d="M250 190c0-60 30-110 30-110" stroke="#f0a6c4" stroke-width="0"/>
+  <g fill="#e94f8a">
+    <path d="M250 120c-8-13-28-8-24 7 2 11 16 16 24 26 8-10 22-15 24-26 4-15-16-20-24-7z"/>
+  </g>
+  <path d="M60 160l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f6c453"/>
+  <path d="M230 280l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f6c453"/>
+</svg>

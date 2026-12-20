@@ -11,6 +11,8 @@ function keyName(table: string) {
   if (table === "blanket-run-needs") return "needId";
   if (table === "blanket-run-activity") return "activityId";
   if (table === "blanket-run-claims") return "claimId";
+  if (table === "blanket-run-alerts") return "alertId";
+  if (table === "blanket-run-appeals") return "appealId";
   return "distanceId";
 }
 
@@ -388,10 +390,57 @@ describe("atomic claims", () => {
   });
 });
 
-async function call(method: string, path: string, body?: unknown) {
+const testAccounts: Record<string, { sub: string; name: string; email: string; role: string }> = {
+  "token-coordinator": { sub: "sub-coordinator", name: "Demo Coordinator", email: "coordinator@donazon.demo", role: "coordinator" },
+  "token-shelter": { sub: "sub-shelter", name: "Demo Shelter", email: "shelter@donazon.demo", role: "shelter" },
+  "token-volunteer": { sub: "sub-volunteer", name: "Volunteer 1", email: "volunteer@donazon.demo", role: "volunteer" },
+  "token-volunteer-2": { sub: "sub-volunteer-2", name: "Volunteer 2", email: "volunteer2@donazon.demo", role: "volunteer" },
+};
+
+const originalFetch = globalThis.fetch;
+vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const target = new Headers(init?.headers).get("X-Amz-Target");
+  if (url.startsWith("https://cognito-idp.") && target === "AWSCognitoIdentityProviderService.GetUser") {
+    const token = JSON.parse(String(init?.body ?? "{}")).AccessToken as string;
+    const account = testAccounts[token];
+    if (!account) {
+      return new Response(JSON.stringify({ __type: "NotAuthorizedException", message: "Invalid Access Token" }), { status: 400 });
+    }
+    return new Response(
+      JSON.stringify({
+        Username: account.sub,
+        UserAttributes: [
+          { Name: "sub", Value: account.sub },
+          { Name: "email", Value: account.email },
+          { Name: "name", Value: account.name },
+          { Name: "custom:role", Value: account.role },
+        ],
+      }),
+      { status: 200 },
+    );
+  }
+  return originalFetch(input, init);
+});
+
+function tokenFor(method: string, path: string, body?: unknown): string | null {
+  if (method === "GET" && path === "/shelter/drop-codes") return "token-shelter";
+  if (method === "GET") return null;
+  if (path.startsWith("/points/") || path.startsWith("/prices/") || /\/return$/.test(path)) return "token-coordinator";
+  if (path === "/needs" || path.startsWith("/needs/") || path.startsWith("/appeals/") || /\/drop-code$/.test(path)) return "token-shelter";
+  if (/\/(pickup|cancel)$/.test(path)) {
+    const actor = body && typeof body === "object" ? (body as Record<string, unknown>).actorRole : undefined;
+    return actor === "coordinator" ? "token-coordinator" : "token-volunteer";
+  }
+  if (path === "/claims" || /^\/claims\//.test(path)) return "token-volunteer";
+  return null;
+}
+
+async function call(method: string, path: string, body?: unknown, token: string | null = tokenFor(method, path, body)) {
   const result = (await handler({
     rawPath: path,
     requestContext: { http: { method } },
+    headers: token ? { authorization: `Bearer ${token}` } : {},
     body: body === undefined ? undefined : JSON.stringify(body),
   } as any)) as { statusCode: number; body: string };
   return { status: result.statusCode, body: result.body ? JSON.parse(result.body) : null };
@@ -427,7 +476,7 @@ describe("phase 4 general items and checkpoints", () => {
   });
 
   it("reports phase 4 and shows seed inventory for every item", async () => {
-    expect((await call("GET", "/health")).body.phase).toBe(5);
+    expect((await call("GET", "/health")).body.phase).toBe(6);
     const board = (await call("GET", "/board")).body;
     const lajpat = board.points.find((item: { pointId: string }) => item.pointId === "lajpat-nagar");
     expect(lajpat.inventory.blanket.available).toBe(20);
@@ -751,5 +800,213 @@ describe("phase 4 general items and checkpoints", () => {
       const response = await call("POST", `/claims/missing/${action}`, { code: "123456" });
       expect(response.status).toBe(404);
     }
+  });
+});
+
+describe("phase 6 alerts, appeals, and briefs", () => {
+  beforeEach(() => {
+    tables.clear();
+    failNextTransactionWithConflict = false;
+    delete process.env.GROQ_API_KEY;
+    for (const item of SEED_POINTS) table("blanket-run-points").set(item.pointId, structuredClone(item));
+    for (const item of SEED_NEEDS) table("blanket-run-needs").set(item.needId, structuredClone(item));
+  });
+
+  it("creates alerts for posted needs and for needs that turn red through age", async () => {
+    const posted = await call("POST", "/needs", {
+      shelterId: "shelter-b",
+      itemName: "medicines",
+      required: 5,
+      urgent: false,
+    });
+    expect(posted.status).toBe(201);
+    expect(table("blanket-run-alerts").has("posted#need-shelter-b-medicines")).toBe(true);
+
+    const old = new Date(Date.now() - 7 * 60 * 60 * 1000).toISOString();
+    table("blanket-run-needs").get("need-shelter-b-jacket")!.uncoveredSince = old;
+    const scheduled = (await handler({ source: "aws.events", "detail-type": "Scheduled Event" } as any)) as { aged: number };
+    expect(scheduled.aged).toBe(1);
+    expect(table("blanket-run-alerts").has("red#need-shelter-b-jacket")).toBe(true);
+    await handler({ source: "aws.events", "detail-type": "Scheduled Event" } as any);
+    const redAlerts = [...table("blanket-run-alerts").keys()].filter((key) => key === "red#need-shelter-b-jacket");
+    expect(redAlerts).toHaveLength(1);
+
+    const alerts = (await call("GET", "/alerts")).body.alerts;
+    expect(alerts[0].color).toBe("red");
+    expect(alerts.some((alert: { needId: string }) => alert.needId === "need-shelter-b-medicines")).toBe(true);
+    expect(JSON.stringify(alerts)).not.toContain("codeHash");
+  });
+
+  it("serves a public need whose id contains a space with current quantities and template text", async () => {
+    const response = await call("GET", "/public/needs/need-shelter-b-soap%20bars");
+    expect(response.status).toBe(200);
+    expect(response.body.need.outstanding).toBe(6);
+    expect(response.body.alert.publicPath).toBe("/needs/need-shelter-b-soap%20bars");
+    expect(response.body.alert.source).toBe("template");
+    expect(response.body.alert.text).toContain("Shelter B in Nizamuddin needs 6 soap bars.");
+    expect(response.body.otherNeeds[0].color).toBe("red");
+    expect(JSON.stringify(response.body)).not.toContain("dropCode");
+    expect((await call("GET", "/public/needs/missing")).status).toBe(404);
+  });
+
+  it("calculates a rupee appeal for the uncovered gap and applies an edited price", async () => {
+    await call("PATCH", "/needs/need-shelter-a-blanket", { required: 40 });
+    const opened = await call("POST", "/appeals/need-shelter-a-blanket");
+    expect(opened.status).toBe(201);
+    expect(opened.body.gapQty).toBe(12);
+    expect(opened.body.unitPrice).toBe(400);
+    expect(opened.body.amountInr).toBe(4800);
+
+    const edited = await call("PUT", "/prices/blanket", { unitPrice: 450 });
+    expect(edited.status).toBe(200);
+    const appeal = await call("GET", "/public/appeals/need-shelter-a-blanket");
+    expect(appeal.body.appeal.amountInr).toBe(5400);
+    expect(appeal.body.appeal.opened).toBe(true);
+
+    expect((await call("PUT", "/prices/blanket", { unitPrice: 0 })).status).toBe(400);
+
+    await call("PATCH", "/needs/need-shelter-a-blanket", { required: 12 });
+    const covered = await call("GET", "/public/appeals/need-shelter-a-blanket");
+    expect(covered.body.appeal.gapQty).toBe(0);
+    expect(covered.body.appeal.covered).toBe(true);
+    expect((await call("POST", "/appeals/need-shelter-a-blanket")).status).toBe(409);
+  });
+
+  it("returns template run briefs and leaves stock and claims unchanged", async () => {
+    const before = JSON.stringify((await call("GET", "/board")).body.points);
+    const claim = await claimSuggestion("need-shelter-a-rice", "brief");
+    const pointsAfterClaim = JSON.stringify((await call("GET", "/board")).body.points);
+    const claimsAfterClaim = table("blanket-run-claims").size;
+
+    const brief = await call("GET", `/claims/${claim.claimId}/brief`);
+    expect(brief.status).toBe(200);
+    expect(brief.body.source).toBe("template");
+    expect(brief.body.text).toContain("Pick up 10 kg of rice at Lajpat Nagar");
+    expect(brief.body.facts.checkpointLabel).toBe("Reserved for pickup");
+
+    const board = (await call("GET", "/board")).body;
+    const suggestion = board.suggestions[0];
+    const suggestionBrief = await call("GET", `/suggestions/${encodeURIComponent(suggestion.suggestionId)}/brief`);
+    expect(suggestionBrief.status).toBe(200);
+    expect(suggestionBrief.body.source).toBe("template");
+
+    await call("GET", "/alerts");
+    await call("GET", "/public/needs/need-shelter-a-blanket");
+    await call("GET", "/public/appeals/need-shelter-b-jacket");
+    expect(JSON.stringify((await call("GET", "/board")).body.points)).toBe(pointsAfterClaim);
+    expect(table("blanket-run-claims").size).toBe(claimsAfterClaim);
+    expect(pointsAfterClaim).not.toBe(before);
+  });
+});
+
+describe("role accounts", () => {
+  beforeEach(() => {
+    tables.clear();
+    failNextTransactionWithConflict = false;
+    delete process.env.GROQ_API_KEY;
+    for (const item of SEED_POINTS) table("blanket-run-points").set(item.pointId, structuredClone(item));
+    for (const item of SEED_NEEDS) table("blanket-run-needs").set(item.needId, structuredClone(item));
+  });
+
+  async function claimAsVolunteer(token: string, key: string) {
+    const board = (await call("GET", "/board")).body;
+    const suggestion = board.suggestions.find((item: { needId: string }) => item.needId === "need-shelter-a-blanket");
+    return call(
+      "POST",
+      "/claims",
+      {
+        suggestionId: suggestion.suggestionId,
+        needId: suggestion.needId,
+        pointId: suggestion.pointId,
+        itemType: suggestion.itemType,
+        qty: suggestion.qty,
+        volunteerName: "Someone else",
+        idempotencyKey: key,
+      },
+      token,
+    );
+  }
+
+  it("keeps the shared board, alerts, suggestions, and public pages open without sign-in", async () => {
+    for (const path of ["/health", "/board", "/alerts", "/suggestions", "/claims", "/prices", "/public/needs/need-shelter-a-blanket"]) {
+      const response = await call("GET", path, undefined, null);
+      expect(response.status, path).toBe(200);
+    }
+  });
+
+  it("allows signed-in coordinator and shelter accounts to read activity", async () => {
+    expect((await call("GET", "/activity", undefined, null)).status).toBe(401);
+    expect((await call("GET", "/activity", undefined, "token-coordinator")).status).toBe(200);
+    expect((await call("GET", "/activity", undefined, "token-volunteer")).status).toBe(403);
+    expect((await call("GET", "/activity", undefined, "token-shelter")).status).toBe(200);
+  });
+
+  it("rejects protected actions without a sign-in", async () => {
+    const requests: Array<[string, string]> = [
+      ["POST", "/points/lajpat-nagar/stock"],
+      ["PUT", "/prices/blanket"],
+      ["POST", "/needs"],
+      ["PATCH", "/needs/need-shelter-a-blanket"],
+      ["POST", "/appeals/need-shelter-a-blanket"],
+      ["GET", "/shelter/drop-codes"],
+      ["POST", "/claims"],
+      ["POST", "/claims/missing/pickup"],
+      ["POST", "/claims/missing/deliver"],
+      ["POST", "/claims/missing/drop-code"],
+      ["POST", "/claims/missing/return"],
+    ];
+    for (const [method, path] of requests) {
+      const response = await call(method, path, {}, null);
+      expect(response.status, `${method} ${path}`).toBe(401);
+    }
+    const invalid = await call("POST", "/points/lajpat-nagar/stock", { itemName: "blanket", qty: 1 }, "token-invalid");
+    expect(invalid.status).toBe(401);
+  });
+
+  it("refuses actions that belong to another role", async () => {
+    expect((await call("POST", "/points/lajpat-nagar/stock", { itemName: "blanket", qty: 1 }, "token-volunteer")).status).toBe(403);
+    expect((await call("PATCH", "/needs/need-shelter-a-blanket", { urgent: true }, "token-volunteer")).status).toBe(403);
+    expect((await call("GET", "/shelter/drop-codes", undefined, "token-volunteer")).status).toBe(403);
+    expect((await call("POST", "/claims/missing/drop-code", {}, "token-volunteer")).status).toBe(403);
+    expect((await call("POST", "/claims/missing/return", {}, "token-volunteer")).status).toBe(403);
+    expect((await call("POST", "/claims", {}, "token-coordinator")).status).toBe(403);
+    expect((await call("POST", "/claims/missing/transit", {}, "token-coordinator")).status).toBe(403);
+    expect((await call("POST", "/claims/missing/deliver", { code: "123456" }, "token-shelter")).status).toBe(403);
+    expect(point("lajpat-nagar").inventory.blanket.available).toBe(20);
+  });
+
+  it("allows each role to perform its own actions and reports the signed-in account", async () => {
+    expect((await call("POST", "/points/lajpat-nagar/stock", { itemName: "blanket", qty: 2 }, "token-coordinator")).status).toBe(200);
+    expect((await call("PUT", "/prices/blanket", { unitPrice: 410 }, "token-coordinator")).status).toBe(200);
+    expect((await call("POST", "/needs", { shelterId: "shelter-b", itemName: "medicines", required: 2 }, "token-shelter")).status).toBe(201);
+    expect((await call("GET", "/shelter/drop-codes", undefined, "token-shelter")).status).toBe(200);
+    expect((await call("POST", "/needs", { shelterId: "shelter-b", itemName: "soap", required: 2 }, "token-coordinator")).status).not.toBe(403);
+    expect((await call("GET", "/shelter/drop-codes", undefined, "token-coordinator")).status).toBe(200);
+    expect((await call("POST", "/points/lajpat-nagar/stock", { itemName: "blanket", qty: 1 }, "token-shelter")).status).toBe(200);
+    expect((await call("PUT", "/prices/blanket", { unitPrice: 450 }, "token-shelter")).status).toBe(200);
+    const me = await call("GET", "/auth/me", undefined, "token-shelter");
+    expect(me.body.account).toEqual({ name: "Demo Shelter", email: "shelter@donazon.demo", role: "shelter" });
+  });
+
+  it("records claims under the signed-in volunteer and lets only that volunteer change them", async () => {
+    const created = await claimAsVolunteer("token-volunteer", "owner-claim");
+    expect(created.status).toBe(201);
+    expect(created.body.claim.volunteerName).toBe("Volunteer 1");
+    const claimId = created.body.claim.claimId;
+    expect(table("blanket-run-claims").get(claimId).volunteerId).toBe("sub-volunteer");
+
+    const otherPickup = await call("POST", `/claims/${claimId}/pickup`, {}, "token-volunteer-2");
+    expect(otherPickup.status).toBe(403);
+    expect(otherPickup.body.error).toContain("another volunteer");
+    expect((await call("POST", `/claims/${claimId}/cancel`, {}, "token-volunteer-2")).status).toBe(403);
+
+    const pickup = await call("POST", `/claims/${claimId}/pickup`, {}, "token-volunteer");
+    expect(pickup.status).toBe(200);
+    expect(pickup.body.claim.checkpoint).toBe("PickedUp");
+    expect((await call("POST", `/claims/${claimId}/transit`, {}, "token-volunteer-2")).status).toBe(403);
+    expect((await call("POST", `/claims/${claimId}/transit`, {}, "token-volunteer")).status).toBe(200);
+
+    const coordinatorPickup = await call("POST", `/claims/${claimId}/pickup`, { actorRole: "coordinator" }, "token-coordinator");
+    expect(coordinatorPickup.status).toBe(409);
   });
 });

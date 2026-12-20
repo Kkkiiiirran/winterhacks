@@ -62,6 +62,30 @@ Resources:
         - AttributeName: claimId
           KeyType: HASH
 
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-alerts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: alertId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: alertId
+          KeyType: HASH
+
+  AppealsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-appeals
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: appealId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: appealId
+          KeyType: HASH
+
   ApiRole:
     Type: AWS::IAM::Role
     Properties:
@@ -94,6 +118,8 @@ Resources:
                   - !GetAtt ActivityTable.Arn
                   - !GetAtt DistancesTable.Arn
                   - !GetAtt ClaimsTable.Arn
+                  - !GetAtt AlertsTable.Arn
+                  - !GetAtt AppealsTable.Arn
 
   ApiFunction:
     Type: AWS::Lambda::Function
@@ -111,6 +137,9 @@ Resources:
           ACTIVITY_TABLE: !Ref ActivityTable
           DISTANCES_TABLE: !Ref DistancesTable
           CLAIMS_TABLE: !Ref ClaimsTable
+          ALERTS_TABLE: !Ref AlertsTable
+          APPEALS_TABLE: !Ref AppealsTable
+          PUBLIC_SITE_URL: https://main.d2djn7fofpnemq.amplifyapp.com
           DROP_CODE_SECRET: blanket-run-drop-code-us-east-1-phase4
       Code:
         ZipFile: |
@@ -151,9 +180,11 @@ Resources:
           - GET
           - POST
           - PATCH
+          - PUT
           - OPTIONS
         AllowHeaders:
           - Content-Type
+          - Authorization
 
   ApiIntegration:
     Type: AWS::ApiGatewayV2::Integration
@@ -198,3 +229,7 @@ Outputs:
     Value: !Ref DistancesTable
   ClaimsTable:
     Value: !Ref ClaimsTable
+  AlertsTable:
+    Value: !Ref AlertsTable
+  AppealsTable:
+    Value: !Ref AppealsTable

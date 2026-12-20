@@ -62,6 +62,8 @@ export function tableNames() {
     needs: process.env.NEEDS_TABLE || "blanket-run-needs",
     activity: process.env.ACTIVITY_TABLE || "blanket-run-activity",
     claims: process.env.CLAIMS_TABLE || "blanket-run-claims",
+    alerts: process.env.ALERTS_TABLE || "blanket-run-alerts",
+    appeals: process.env.APPEALS_TABLE || "blanket-run-appeals",
   };
 }
 
@@ -296,6 +298,7 @@ export interface StoredClaim extends Claim {
   codeHash?: string;
   codeVersion?: number;
   codeUsed?: boolean;
+  volunteerId?: string;
 }
 
 export function publicClaim(item: StoredClaim): Claim {
@@ -361,6 +364,7 @@ interface IdempotencyRecord {
   recordType: "idempotency";
   targetClaimId: string;
   request: ClaimRequest;
+  volunteerId?: string;
 }
 
 function idempotencyId(key: string) {
@@ -388,23 +392,29 @@ export async function listClaims(volunteerName?: string): Promise<Claim[]> {
     .sort((a, b) => b.claimedAt.localeCompare(a.claimedAt) || a.claimId.localeCompare(b.claimId));
 }
 
-async function replayIdempotentClaim(request: ClaimRequest): Promise<Claim | undefined> {
+async function replayIdempotentClaim(request: ClaimRequest, volunteerId?: string): Promise<Claim | undefined> {
   const record = await getItem<IdempotencyRecord>(idempotencyId(request.idempotencyKey));
   if (!record) return undefined;
   if (!sameClaimRequest({ ...record.request } as Claim, request)) {
+    throw new ConflictError("This idempotency key was already used for a different claim.");
+  }
+  if (volunteerId && record.volunteerId && record.volunteerId !== volunteerId) {
     throw new ConflictError("This idempotency key was already used for a different claim.");
   }
   const claim = await getItem<StoredClaim>(record.targetClaimId);
   if (!claim) {
     throw new ConflictError("This run is no longer available. Refresh to see the latest suggestions.");
   }
+  if (volunteerId && claim.volunteerId && claim.volunteerId !== volunteerId) {
+    throw new ConflictError("This idempotency key was already used for a different claim.");
+  }
   return publicClaim(claim);
 }
 
-export async function createClaim(body: unknown): Promise<{ claim: Claim; created: boolean }> {
+export async function createClaim(body: unknown, volunteerId?: string): Promise<{ claim: Claim; created: boolean }> {
   const request = parseClaimRequest(body);
 
-  const replay = await replayIdempotentClaim(request);
+  const replay = await replayIdempotentClaim(request, volunteerId);
   if (replay) return { claim: replay, created: false };
 
   const [points, needs] = await Promise.all([listStoredPoints(), listNeeds()]);
@@ -443,6 +453,7 @@ export async function createClaim(body: unknown): Promise<{ claim: Claim; create
     recordType: "idempotency",
     targetClaimId: claimId,
     request,
+    ...(volunteerId ? { volunteerId } : {}),
   };
 
   try {
@@ -480,7 +491,7 @@ export async function createClaim(body: unknown): Promise<{ claim: Claim; create
           {
             Put: {
               TableName: names.claims,
-              Item: { ...claim, recordType: "claim" },
+              Item: { ...claim, recordType: "claim", ...(volunteerId ? { volunteerId } : {}) },
               ConditionExpression: "attribute_not_exists(claimId)",
             },
           },
@@ -666,6 +677,13 @@ export async function createNeed(body: unknown) {
       throw new ConflictError(`${shelter.name} already has an open ${itemName} need.`);
     }
     throw error;
+  }
+
+  try {
+    const { recordPostedAlert } = await import("./sharing");
+    await recordPostedAlert(need.needId);
+  } catch (error) {
+    console.warn("Alert could not be created for the new need.", error);
   }
 
   return need;
