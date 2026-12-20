@@ -1,0 +1,200 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Blanket Run shared board, suggested runs, and volunteer claims on API Gateway, Lambda, and DynamoDB.
+
+Resources:
+  PointsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-points
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pointId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pointId
+          KeyType: HASH
+
+  NeedsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-needs
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: needId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: needId
+          KeyType: HASH
+
+  ActivityTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-activity
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: activityId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: activityId
+          KeyType: HASH
+
+  DistancesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-distances
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: distanceId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: distanceId
+          KeyType: HASH
+
+  ClaimsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: blanket-run-claims
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: claimId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: claimId
+          KeyType: HASH
+
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: BlanketRunTables
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Scan
+                  - dynamodb:Query
+                  - dynamodb:ConditionCheckItem
+                Resource:
+                  - !GetAtt PointsTable.Arn
+                  - !GetAtt NeedsTable.Arn
+                  - !GetAtt ActivityTable.Arn
+                  - !GetAtt DistancesTable.Arn
+                  - !GetAtt ClaimsTable.Arn
+
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: blanket-run-api
+      Runtime: nodejs20.x
+      Handler: handler.handler
+      Role: !GetAtt ApiRole.Arn
+      Timeout: 15
+      MemorySize: 256
+      Environment:
+        Variables:
+          POINTS_TABLE: !Ref PointsTable
+          NEEDS_TABLE: !Ref NeedsTable
+          ACTIVITY_TABLE: !Ref ActivityTable
+          DISTANCES_TABLE: !Ref DistancesTable
+          CLAIMS_TABLE: !Ref ClaimsTable
+          DROP_CODE_SECRET: blanket-run-drop-code-us-east-1-phase4
+      Code:
+        ZipFile: |
+          exports.handler = async () => ({
+            statusCode: 200,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+            body: JSON.stringify({ ok: true, placeholder: true })
+          });
+
+  ExpirySchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: blanket-run-expiry-and-aging
+      Description: Expires reserved claims past their pickup deadline and records needs that turned red through age.
+      ScheduleExpression: rate(1 minute)
+      State: ENABLED
+      Targets:
+        - Id: blanket-run-api
+          Arn: !GetAtt ApiFunction.Arn
+
+  ExpirySchedulePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ExpirySchedule.Arn
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: blanket-run-api
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ApiFunction.Arn}/invocations
+      PayloadFormatVersion: "2.0"
+
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: $default
+      Target: !Sub integrations/${ApiIntegration}
+
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+
+  ApiPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt HttpApi.ApiEndpoint
+  PointsTable:
+    Value: !Ref PointsTable
+  NeedsTable:
+    Value: !Ref NeedsTable
+  ActivityTable:
+    Value: !Ref ActivityTable
+  DistancesTable:
+    Value: !Ref DistancesTable
+  ClaimsTable:
+    Value: !Ref ClaimsTable

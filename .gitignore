@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.aws-sam/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.DS_Store
+amplify_outputs.json
+.vite/
+infra/outputs.json
+lambda.zip
+web.zip
+amplify-app-id.txt
+amplify-job-id.txt

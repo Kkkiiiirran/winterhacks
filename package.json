@@ -1,0 +1,17 @@
+{
+  "name": "blanket-run",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test -w @blanket-run/core && npm run test -w @blanket-run/api",
+    "build": "npm run build -w @blanket-run/web",
+    "dev:api": "npm run dev -w @blanket-run/api",
+    "dev:web": "npm run dev -w @blanket-run/web",
+    "seed": "npm run seed -w @blanket-run/api",
+    "deploy:infra": "npm run deploy -w @blanket-run/infra"
+  }
+}

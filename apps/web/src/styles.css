@@ -1,0 +1,445 @@
+:root {
+  color: #1c2430;
+  background: #f4f1eb;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: #1f4e5f;
+  color: white;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.secondary {
+  background: white;
+  color: #1f4e5f;
+  border: 1px solid #c5d0d6;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: #6a5a48;
+}
+
+h1 {
+  margin: 0.15rem 0;
+  font-size: 2.2rem;
+}
+
+h2,
+h3 {
+  margin: 0 0 0.35rem;
+}
+
+.lede,
+.muted {
+  color: #5c6773;
+}
+
+.lede {
+  margin: 0;
+  max-width: 42rem;
+}
+
+.roles {
+  display: flex;
+  gap: 0.4rem;
+  background: white;
+  padding: 0.3rem;
+  border-radius: 12px;
+  border: 1px solid #e2dbd0;
+}
+
+.role {
+  background: transparent;
+  color: #1c2430;
+}
+
+.role.active {
+  background: #1f4e5f;
+  color: white;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e4ddd2;
+  border-radius: 16px;
+  padding: 1.1rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.section-head,
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.cards {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  border: 1px solid #e4ddd2;
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: #fcfbf8;
+}
+
+.card.urgent {
+  border-color: #d4574e;
+  background: #fff6f5;
+  box-shadow: inset 4px 0 0 #c4312b;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  background: #c4312b;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge.quiet {
+  background: #e8ecef;
+  color: #4d5964;
+  font-weight: 600;
+}
+
+.checkpoint {
+  display: inline-block;
+  margin-left: 0.4rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  background: #e5f0e8;
+  color: #1f5a36;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0.7rem 0 0;
+}
+
+.counts.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.counts div {
+  background: white;
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #eee7dc;
+}
+
+.counts dt {
+  font-size: 0.78rem;
+  color: #5c6773;
+}
+
+.counts dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.need-line {
+  margin: 0.4rem 0 0;
+}
+
+.empty {
+  color: #5c6773;
+  padding: 0.8rem 0;
+}
+
+.form {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input,
+select {
+  border: 1px solid #cfc6b8;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  background: white;
+  font-weight: 400;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+  margin-top: 0.7rem;
+}
+
+.inline label {
+  min-width: 7rem;
+}
+
+.current {
+  margin: 0;
+}
+
+.banner {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.banner.ok {
+  background: #e5f0e8;
+  color: #1f5a36;
+}
+
+.banner.bad {
+  background: #fff1f0;
+  color: #9b241f;
+}
+
+.activity ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.activity li {
+  display: grid;
+  gap: 0.1rem;
+  border-bottom: 1px solid #eee7dc;
+  padding-bottom: 0.5rem;
+}
+
+.suggestions {
+  margin-top: 1rem;
+}
+
+.suggestion-list .cards {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.reason {
+  margin: 0.7rem 0 0;
+}
+
+.uncovered {
+  margin-top: 1rem;
+}
+
+.uncovered h4 {
+  margin: 0;
+}
+
+.attribution {
+  margin: 0.9rem 0 0;
+  color: #5c6773;
+  font-size: 0.85rem;
+}
+
+.attribution a {
+  color: #1f4e5f;
+}
+
+.checkpoint.reserved {
+  background: #fff1d6;
+  color: #7a4b00;
+}
+
+.reserved-note {
+  margin: 0.7rem 0 0;
+}
+
+.reserved-note .checkpoint {
+  margin-left: 0;
+}
+
+.claim-action {
+  margin-top: 0.8rem;
+}
+
+.volunteer-name {
+  margin: 1rem 0;
+  max-width: 22rem;
+}
+
+.my-run {
+  margin: 1rem 0 1.4rem;
+}
+
+.deadline {
+  margin: 0.5rem 0 0;
+}
+
+.inventory {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.inventory li + li {
+  border-top: 1px solid #eee7dc;
+  padding-top: 0.7rem;
+}
+
+.item-name {
+  text-transform: capitalize;
+}
+
+.drop-code {
+  margin: 0.5rem 0 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+.locked {
+  margin: 0;
+  color: #9b241f;
+  font-weight: 600;
+}
+
+.code-form {
+  margin-top: 0.7rem;
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.card.color-red {
+  border-color: #d4574e;
+  background: #fff6f5;
+  box-shadow: inset 4px 0 0 #c4312b;
+}
+
+.card.color-amber {
+  border-color: #e0b25a;
+  background: #fffaf0;
+  box-shadow: inset 4px 0 0 #d18b12;
+}
+
+.card.color-green {
+  border-color: #8cc49d;
+  background: #f3faf5;
+  box-shadow: inset 4px 0 0 #2f7d4a;
+}
+
+.badge.color-badge.red {
+  background: #c4312b;
+  color: white;
+}
+
+.badge.color-badge.amber {
+  background: #f3c56b;
+  color: #5a3b00;
+}
+
+.badge.color-badge.green {
+  background: #2f7d4a;
+  color: white;
+}
+
+.return-instruction {
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: #fff1d6;
+  color: #6b4300;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .topbar,
+  .columns {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .roles {
+    justify-content: stretch;
+  }
+
+  .role {
+    flex: 1;
+  }
+}
